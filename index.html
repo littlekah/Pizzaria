@@ -3,600 +3,1389 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pizzaria do Luiz — MiniJogo</title>
+<title>Pizzaria do Luiz — Delivery Online</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
+  html,body{height:100%;overflow-x:hidden}
+  
+  /* SITE DA PIZZARIA */
+  .pizzaria-site{
+    display:block;
     background:#f8f0e0;
-    font-family: "Verdana", Geneva, sans-serif;
-    color:#2b1608;
-    display:flex; align-items:flex-start; justify-content:center;
-    padding:18px;
+    min-height:100vh;
+    font-family:Georgia,serif;
   }
-  /* site caixa vintage */
-  .site{width:360px;max-width:96%;background:linear-gradient(#fff0e6,#ffeedd);border:3px solid #b05a2a;padding:14px;min-height:520px;overflow:hidden;position:relative}
-  header{text-align:center;margin-bottom:10px}
-  .logo{display:flex;gap:10px;align-items:center;justify-content:center}
-  .pizza{width:56px;height:56px;border-radius:50%;background:linear-gradient(45deg,#ffcc66,#ff9966);display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a3000}
-  h1{font-size:1.15rem;color:#7a3000;letter-spacing:0.5px}
-  .tag{font-size:0.78rem;color:#7a3000;opacity:0.95}
-  nav{display:flex;gap:8px;justify-content:center;margin:10px 0}
-  nav a{padding:6px 8px;background:#ffdcb3;color:#7a3000;border:1px solid #d8a36b;text-decoration:none;font-size:0.85rem}
-  .hero{background:#fff7f0;padding:10px;margin-bottom:12px;font-size:0.95rem;color:#4a2a14;line-height:1.2}
-  .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .item{background:#fffdf9;border:1px solid #e1c09a;padding:8px;font-size:0.88rem}
-  .contact{margin-top:12px;font-size:0.82rem;color:#4a2a14}
-  .search-mock{margin-top:10px;display:flex;gap:6px;align-items:center}
-  .search-mock input{flex:1;padding:8px;border:1px solid #e1c09a;background:#fffefa;font-size:0.86rem}
-  .search-mock button{padding:8px 10px;border:1px solid #d8a36b;background:#ffdcb3;color:#7a3000;font-weight:bold}
-  .press-flash { animation: pressFlash 180ms linear; }
-  @keyframes pressFlash { 0%{transform:scale(1)}50%{transform:scale(0.96)}100%{transform:scale(1)} }
-  .tremble { animation: tremble 0.5s linear infinite; }
-  @keyframes tremble { 0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,2px)}100%{transform:translate(0,0)} }
-  .glitch { animation: glitchShift 0.12s steps(1) infinite; }
-  @keyframes glitchShift { 0%{transform:translate(0,0)}20%{transform:translate(-6px,0)skewX(-2deg)}40%{transform:translate(4px,0)skewX(1deg)}60%{transform:translate(-3px,0)skewX(0)}80%{transform:translate(6px,0)skewX(-1deg)}100%{transform:translate(0,0)} }
-  .fullscreen { position:fixed; left:0; top:0; width:100%; height:100%; z-index:99999; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; font-family:monospace; font-size:1.05rem; padding:20px; }
-  .blue{ background:#0b3aa6; } /* BSOD */
-  .black{ background:#000; color:#0f0; } /* black-screen */
-  .popup{ position:fixed; width:300px; height:150px; background:#0b0b10; color:#d6e9ff; border:2px solid #2b2b34; font-family:monospace; z-index:100000; padding:8px; overflow:hidden; }
-  .popup .title{font-weight:bold;color:#ffd38b;margin-bottom:6px}
-  .popup .close{position:absolute;right:6px;top:6px;cursor:pointer;color:#ff8b8b}
-  .flash{ position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(255,255,255,0.06);pointer-events:none;z-index:99998;display:none; }
-  /* site maior pós-restart */
-  .big-site { width:92vw; max-width:900px; min-height:80vh; padding:18px; border:4px solid #5a3a20; background:linear-gradient(#fffaf2,#fff0e6); }
-  .mini-google { margin-top:12px; background:#fff; padding:10px; border:1px solid #ccc; }
-  .results a{ display:block; padding:6px 0; color:#0645ad; text-decoration:underline; cursor:pointer; }
-  .terminal { background:#0b0b10; color:#bfe; padding:12px; font-family:monospace; min-height:120px; }
-  .btn { padding:8px 10px; border:1px solid #444; background:#ffdcb3; cursor:pointer; color:#7a3000; font-weight:bold; }
-  .victory { background:linear-gradient(90deg,#e9ffd8,#d6ffe3); color:#083; padding:12px; border:2px solid #6b9; font-weight:bold; }
-  .tiny-note { position:fixed; left:6px; bottom:6px; font-size:10px; color:#222; opacity:0.25; z-index:120000; }
-  @media(max-width:420px){ .big-site{ width:96vw; padding:12px } .popup{ width:86%; height:200px } }
+  .header{
+    background:linear-gradient(135deg,#d32f2f,#c62828);
+    color:#fff;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+  }
+  .logo-pizza{
+    width:80px;
+    height:80px;
+    margin:0 auto 10px;
+    background:linear-gradient(45deg,#ffcc66,#ff9966);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+  }
+  .header h1{font-size:2.5rem;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
+  .header p{font-size:1.1rem;margin-top:8px;opacity:0.95}
+  
+  .nav{
+    background:#fff;
+    padding:12px 20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    flex-wrap:wrap;
+  }
+  .nav a{
+    text-decoration:none;
+    color:#d32f2f;
+    font-weight:bold;
+    padding:8px 16px;
+    border-radius:4px;
+    transition:background 0.3s;
+  }
+  .nav a:hover{background:#ffebee}
+  
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:30px 20px;
+  }
+  
+  .hero{
+    background:#fff;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+    text-align:center;
+  }
+  .hero h2{color:#d32f2f;margin-bottom:12px;font-size:2rem}
+  .hero p{font-size:1.1rem;color:#555;line-height:1.6}
+  
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+    margin-bottom:40px;
+  }
+  .pizza-card{
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    transition:transform 0.3s,box-shadow 0.3s;
+    cursor:pointer;
+  }
+  .pizza-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 4px 16px rgba(0,0,0,0.2);
+  }
+  .pizza-img{
+    width:100%;
+    height:180px;
+    background:linear-gradient(135deg,#ffcc66,#ff9966);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+  }
+  .pizza-info{padding:16px}
+  .pizza-info h3{color:#d32f2f;margin-bottom:8px}
+  .pizza-info .desc{font-size:0.9rem;color:#666;margin-bottom:12px;line-height:1.4}
+  .pizza-info .price{font-size:1.5rem;font-weight:bold;color:#2e7d32;margin-bottom:12px}
+  .btn-order{
+    width:100%;
+    padding:12px;
+    background:#d32f2f;
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:background 0.3s;
+  }
+  .btn-order:hover{background:#c62828}
+  
+  .contact-section{
+    background:#fff;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-top:30px;
+  }
+  .contact-section h2{color:#d32f2f;margin-bottom:16px}
+  .contact-info{display:flex;flex-direction:column;gap:12px;font-size:1.1rem}
+  
+  .footer{
+    background:#2e2e2e;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+  }
+  
+  /* GLITCH EFFECTS */
+  .glitch{animation:glitchAnim 0.2s infinite}
+  @keyframes glitchAnim{
+    0%{transform:translate(0)}
+    20%{transform:translate(-3px,3px);filter:hue-rotate(90deg)}
+    40%{transform:translate(3px,-3px);filter:hue-rotate(180deg)}
+    60%{transform:translate(-3px,-3px);filter:hue-rotate(270deg)}
+    80%{transform:translate(3px,3px);filter:hue-rotate(360deg)}
+    100%{transform:translate(0)}
+  }
+  
+  .corrupted{
+    animation:corruptAnim 0.5s infinite;
+    filter:contrast(2) brightness(1.5);
+  }
+  @keyframes corruptAnim{
+    0%{filter:hue-rotate(0deg) contrast(1)}
+    50%{filter:hue-rotate(180deg) contrast(3) brightness(2)}
+    100%{filter:hue-rotate(360deg) contrast(1)}
+  }
+  
+  /* TELA AZUL */
+  .bsod{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#0000aa;
+    color:#fff;
+    font-family:'Courier New',monospace;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:99999;
+    padding:40px;
+  }
+  .bsod-content{max-width:800px;line-height:1.8}
+  .bsod-title{font-size:1.5rem;margin-bottom:20px}
+  
+  /* BOOT SCREEN */
+  .boot-screen{
+    display:none;
+    width:100%;
+    height:100vh;
+    background:#000;
+    color:#0f0;
+    padding:20px;
+    font-size:14px;
+    font-family:'Courier New',monospace;
+    overflow-y:auto;
+    white-space:pre-wrap;
+  }
+  
+  /* SISTEMA DE INVESTIGAÇÃO */
+  .investigation-system{
+    display:none;
+    width:100vw;
+    height:100vh;
+    background:#f5f0e8;
+    color:#2b1608;
+    font-family:'Segoe UI',Verdana,sans-serif;
+    overflow:hidden;
+  }
+  .taskbar{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:40px;
+    background:linear-gradient(to bottom,#245edb,#1941a5);
+    display:flex;
+    align-items:center;
+    padding:0 8px;
+    gap:8px;
+    box-shadow:0 -2px 4px rgba(0,0,0,0.3);
+    z-index:10000;
+  }
+  .start-btn{
+    background:linear-gradient(to bottom,#3d8c3a,#2d6e2a);
+    color:#fff;
+    padding:6px 12px;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+    border:1px solid #1a5018;
+  }
+  .taskbar-item{
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+    padding:6px 12px;
+    border-radius:3px;
+    cursor:pointer;
+    font-size:12px;
+    border:1px solid rgba(255,255,255,0.2);
+  }
+  .taskbar-item.active{background:rgba(255,255,255,0.3)}
+  .time{margin-left:auto;color:#fff;font-size:12px}
+  
+  .desktop{
+    width:100%;
+    height:calc(100vh - 40px);
+    background:linear-gradient(135deg,#4a90e2,#2d5aa0);
+    padding:16px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,90px);
+    grid-auto-rows:90px;
+    gap:12px;
+    align-content:start;
+  }
+  .desktop-icon{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+    padding:8px;
+    border-radius:4px;
+    color:#fff;
+    text-shadow:1px 1px 2px rgba(0,0,0,0.8);
+  }
+  .desktop-icon:hover{background:rgba(255,255,255,0.2)}
+  .icon-img{
+    width:48px;
+    height:48px;
+    margin-bottom:4px;
+    font-size:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .icon-label{font-size:11px;text-align:center;max-width:80px}
+  
+  .window{
+    position:absolute;
+    background:#fff;
+    border:2px solid #0054e3;
+    box-shadow:4px 4px 8px rgba(0,0,0,0.4);
+    min-width:400px;
+    min-height:300px;
+    display:none;
+    flex-direction:column;
+    z-index:100;
+  }
+  .window.active{z-index:1000}
+  .window-title{
+    background:linear-gradient(to bottom,#0997ff,#0053ee);
+    color:#fff;
+    padding:4px 8px;
+    font-weight:bold;
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:move;
+    user-select:none;
+  }
+  .window-controls{display:flex;gap:4px}
+  .window-btn{
+    width:20px;
+    height:20px;
+    background:#c3c3c3;
+    border:1px solid #fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:bold;
+  }
+  .window-btn.close{background:#ff5f57}
+  .window-btn.minimize{background:#ffbd2e}
+  .window-content{
+    flex:1;
+    overflow:auto;
+    padding:12px;
+  }
+  
+  .file-list{display:flex;flex-direction:column;gap:4px}
+  .file-item{
+    padding:6px 8px;
+    cursor:pointer;
+    border-radius:3px;
+    display:flex;
+    gap:8px;
+  }
+  .file-item:hover{background:#e8e8e8}
+  .file-item.selected{background:#0078d7;color:#fff}
+  
+  .terminal{
+    background:#000;
+    color:#0f0;
+    font-family:'Courier New',monospace;
+    padding:12px;
+    height:100%;
+    overflow-y:auto;
+    font-size:13px;
+    white-space:pre-wrap;
+  }
+  .terminal-input{
+    background:transparent;
+    border:none;
+    color:#0f0;
+    font-family:inherit;
+    font-size:inherit;
+    outline:none;
+    width:calc(100% - 20px);
+  }
+  
+  .email-header{
+    background:#f0f0f0;
+    padding:12px;
+    border-bottom:1px solid #ccc;
+    margin-bottom:12px;
+  }
+  .email-field{display:flex;gap:8px;margin-bottom:4px;font-size:13px}
+  .email-field strong{min-width:80px}
+  
+  .log-entry{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    padding:4px 0;
+    border-bottom:1px solid #eee;
+  }
+  .log-time{color:#666;margin-right:12px}
+  .log-level{font-weight:bold;margin-right:12px}
+  .log-level.ERROR{color:#d00}
+  .log-level.WARN{color:#f80}
+  .log-level.INFO{color:#08f}
+  
+  .folder-tree{font-family:'Courier New',monospace;font-size:13px}
+  .folder-item{padding:4px;cursor:pointer;user-select:none}
+  .folder-item:hover{background:#e8e8e8}
+  .folder-item.selected{background:#0078d7;color:#fff}
+  .folder-children{margin-left:20px}
+  
+  .code-editor{
+    background:#1e1e1e;
+    color:#d4d4d4;
+    font-family:'Consolas','Courier New',monospace;
+    padding:12px;
+    height:100%;
+    overflow:auto;
+    font-size:13px;
+    white-space:pre;
+    line-height:1.5;
+  }
+  .code-keyword{color:#569cd6}
+  .code-string{color:#ce9178}
+  .code-comment{color:#6a9955}
+  
+  .progress-tracker{
+    position:fixed;
+    top:8px;
+    right:8px;
+    background:rgba(0,0,0,0.8);
+    color:#0f0;
+    padding:12px;
+    border-radius:4px;
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    z-index:9998;
+    max-width:200px;
+    display:none;
+  }
+  .progress-item{padding:2px 0}
+  .progress-item.found{color:#0f0}
+  .progress-item.hidden{color:#666}
+  
+  .error-popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#c0c0c0;
+    border:2px solid #000;
+    padding:16px;
+    box-shadow:4px 4px 8px rgba(0,0,0,0.5);
+    z-index:10001;
+    min-width:320px;
+  }
+  .error-title{
+    background:#000080;
+    color:#fff;
+    padding:4px 8px;
+    margin:-16px -16px 12px -16px;
+    font-weight:bold;
+    font-size:13px;
+  }
+  .error-content{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .error-icon{font-size:32px}
+  .error-buttons{display:flex;justify-content:center;gap:8px}
+  .error-btn{
+    padding:6px 24px;
+    background:#c0c0c0;
+    border:2px outset #fff;
+    cursor:pointer;
+    font-size:12px;
+  }
+  .error-btn:active{border-style:inset}
+  
+  @media(max-width:768px){
+    .menu-grid{grid-template-columns:1fr}
+    .window{min-width:90vw;min-height:70vh}
+  }
 </style>
 </head>
 <body>
-  <!-- INITIAL SMALL SITE -->
-  <div class="site" id="site">
-    <header>
-      <div class="logo">
-        <div class="pizza" id="logo">PL</div>
-        <div>
-          <h1 id="title">Pizzaria do Luiz</h1>
-          <div class="tag" id="tagline">Melhor fatia desde 1999</div>
+
+<!-- SITE NORMAL DA PIZZARIA -->
+<div class="pizzaria-site" id="pizzariaSite">
+  <div class="header">
+    <div class="logo-pizza">🍕</div>
+    <h1>Pizzaria do Luiz</h1>
+    <p>A melhor pizza da região desde 1999</p>
+  </div>
+  
+  <div class="nav">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#promocoes">Promoções</a>
+    <a href="#sobre">Sobre Nós</a>
+    <a href="#contato">Contato</a>
+  </div>
+  
+  <div class="container">
+    <div class="hero">
+      <h2>Bem-vindo à nossa Pizzaria!</h2>
+      <p>Peça agora e receba em até 30 minutos. Massa artesanal, ingredientes frescos e o melhor atendimento da cidade!</p>
+    </div>
+    
+    <h2 style="margin-bottom:20px;color:#d32f2f">Nosso Cardápio</h2>
+    <div class="menu-grid" id="menuGrid">
+      <div class="pizza-card">
+        <div class="pizza-img">🍕</div>
+        <div class="pizza-info">
+          <h3>Margherita</h3>
+          <p class="desc">Molho de tomate, mussarela, manjericão fresco e azeite</p>
+          <p class="price">R$ 32,90</p>
+          <button class="btn-order" onclick="iniciarPedido('Margherita')">Pedir Agora</button>
         </div>
       </div>
-    </header>
-
-    <div class="hero" id="hero">
-      <strong>Bem-vindo!</strong>
-      <p id="heroText">Peça a sua pizza hoje mesmo — entrega rápida e massa artesanal.</p>
+      
+      <div class="pizza-card">
+        <div class="pizza-img">🍕</div>
+        <div class="pizza-info">
+          <h3>Calabresa</h3>
+          <p class="desc">Calabresa fatiada, cebola, mussarela e orégano</p>
+          <p class="price">R$ 35,90</p>
+          <button class="btn-order" onclick="iniciarPedido('Calabresa')">Pedir Agora</button>
+        </div>
+      </div>
+      
+      <div class="pizza-card">
+        <div class="pizza-img">🍕</div>
+        <div class="pizza-info">
+          <h3>Portuguesa</h3>
+          <p class="desc">Presunto, ovos, cebola, azeitonas e mussarela</p>
+          <p class="price">R$ 38,90</p>
+          <button class="btn-order" onclick="iniciarPedido('Portuguesa')">Pedir Agora</button>
+        </div>
+      </div>
+      
+      <div class="pizza-card">
+        <div class="pizza-img">🍕</div>
+        <div class="pizza-info">
+          <h3>Quatro Queijos</h3>
+          <p class="desc">Mussarela, parmesão, gorgonzola e provolone</p>
+          <p class="price">R$ 42,90</p>
+          <button class="btn-order" onclick="iniciarPedido('Quatro Queijos')">Pedir Agora</button>
+        </div>
+      </div>
+      
+      <div class="pizza-card">
+        <div class="pizza-img">🍕</div>
+        <div class="pizza-info">
+          <h3>Frango Catupiry</h3>
+          <p class="desc">Frango desfiado, catupiry e mussarela</p>
+          <p class="price">R$ 39,90</p>
+          <button class="btn-order" onclick="iniciarPedido('Frango Catupiry')">Pedir Agora</button>
+        </div>
+      </div>
+      
+      <div class="pizza-card">
+        <div class="pizza-img">🍕</div>
+        <div class="pizza-info">
+          <h3>Pepperoni</h3>
+          <p class="desc">Pepperoni importado, mussarela e orégano</p>
+          <p class="price">R$ 45,90</p>
+          <button class="btn-order" onclick="iniciarPedido('Pepperoni')">Pedir Agora</button>
+        </div>
+      </div>
     </div>
-
-    <div class="menu" id="menu">
-      <div class="item" id="i1">Margherita — R$ 19,90</div>
-      <div class="item" id="i2">Calabresa — R$ 21,50</div>
-      <div class="item" id="i3">Portuguesa — R$ 24,00</div>
-      <div class="item" id="i4">Quatro Queijos — R$ 26,90</div>
-    </div>
-
-    <div class="contact" id="contact">
-      <div>Telefone: (85) 9xxxx-xxxx</div>
-      <div>Endereço: Rua da Massa, 45</div>
-    </div>
-
-    <div class="search-mock" style="margin-top:10px;">
-      <input id="searchInput" placeholder="Pesquisar no cardápio..." />
-      <button id="searchBtn" class="btn">Pesquisar</button>
+    
+    <div class="contact-section" id="contato">
+      <h2>Entre em Contato</h2>
+      <div class="contact-info">
+        <div>📞 Telefone: (85) 3234-5678</div>
+        <div>📱 WhatsApp: (85) 98765-4321</div>
+        <div>📍 Endereço: Rua da Massa, 45 - Centro</div>
+        <div>⏰ Horário: Seg-Dom 18h às 23h</div>
+      </div>
     </div>
   </div>
+  
+  <div class="footer">
+    <p>&copy; 2024 Pizzaria do Luiz. Todos os direitos reservados.</p>
+    <p style="margin-top:8px;font-size:0.9rem">Sistema v3.14 | Desenvolvido por Marcos Silva (2016-2024)</p>
+  </div>
+</div>
 
-  <div id="flash" class="flash"></div>
+<!-- TELA AZUL DA MORTE -->
+<div class="bsod" id="bsod">
+  <div class="bsod-content">
+    <div class="bsod-title">ERRO CRÍTICO DO SISTEMA</div>
+    <div style="margin-bottom:20px">
+      Um problema foi detectado e o sistema foi desligado para prevenir danos.
+    </div>
+    <div>
+      SYSTEM_COMPROMISED_EXCEPTION
+    </div>
+    <div style="margin:20px 0">
+      *** STOP: 0x000000C5 (0x00000002, 0x00000001, 0x185DC0147, 0x00000000)
+    </div>
+    <div style="margin-bottom:20px">
+      Informações técnicas:
+      <br>*** backdoor.php - Endereço: 185DC0147 base em 185DC0000
+      <br>*** Unauthorized access detected
+      <br>*** Data exfiltration in progress: 2.3GB
+    </div>
+    <div id="bsodProgress">
+      Tentando recuperar sistema...<br>
+      <span id="bsodCounter">0</span>% concluído
+    </div>
+    <div style="margin-top:20px;font-size:0.9rem">
+      Aguarde enquanto o sistema tenta se recuperar do ataque...
+    </div>
+  </div>
+</div>
 
-  <!-- tiny unobtrusive safety note (deliberately subtle) -->
-  <div class="tiny-note">Jogo interativo — nenhuma ação real é executada no seu dispositivo.</div>
+<!-- BOOT SCREEN -->
+<div class="boot-screen" id="bootScreen"></div>
+
+<!-- SISTEMA DE INVESTIGAÇÃO -->
+<div class="investigation-system" id="investigationSystem">
+  <div class="desktop" id="desktop"></div>
+  
+  <div class="taskbar">
+    <div class="start-btn">Iniciar</div>
+    <div id="taskbarItems"></div>
+    <div class="time" id="timeDisplay">00:00</div>
+  </div>
+  
+  <div class="progress-tracker" id="progressTracker">
+    <div style="margin-bottom:8px;font-weight:bold">PISTAS: <span id="clueCount">0</span>/7</div>
+    <div class="progress-item hidden" data-clue="email1">□ Email suspeito</div>
+    <div class="progress-item hidden" data-clue="log1">□ Log de acesso</div>
+    <div class="progress-item hidden" data-clue="code1">□ Código malicioso</div>
+    <div class="progress-item hidden" data-clue="doc1">□ Documento interno</div>
+    <div class="progress-item hidden" data-clue="cipher1">□ Mensagem cifrada</div>
+    <div class="progress-item hidden" data-clue="backup1">□ Backup corrompido</div>
+    <div class="progress-item hidden" data-clue="final">□ Identidade hacker</div>
+  </div>
+</div>
 
 <script>
-/* ================= CONFIG - tempos em ms ================= */
-const t_text_bug = 8000;    // letters start to bug
-const t_presses = 28000;    // starts pressing things ~30s
-const t_alert = 32000;      // show hacker alert
-const t_hacker_talk_start = 36000; // hacker talks
-const t_bsod = 58000;       // BSOD final before reload
+// ==================== ESTADO DO JOGO ====================
+const gameState = {
+  phase: 'normal', // normal, hacking, investigation
+  cluesFound: new Set(),
+  startTime: Date.now(),
+  commandsExecuted: [],
+  hackProgress: 0
+};
 
-/* ================= ELEMENTS ================= */
-const site = document.getElementById('site');
-const title = document.getElementById('title');
-const tagline = document.getElementById('tagline');
-const heroText = document.getElementById('heroText');
-const searchInput = document.getElementById('searchInput');
-const searchBtn = document.getElementById('searchBtn');
-const items = [document.getElementById('i1'),document.getElementById('i2'),document.getElementById('i3'),document.getElementById('i4')];
-const flash = document.getElementById('flash');
-
-let timeouts = [], intervals = [], hijack=false;
-
-/* helper scheduling */
-function sched(fn, ms){ const id = setTimeout(()=>{ fn(); timeouts = timeouts.filter(x=>x!==id) }, ms); timeouts.push(id); return id; }
-function clearAll(){ timeouts.forEach(t=>clearTimeout(t)); intervals.forEach(i=>clearInterval(i)); timeouts=[]; intervals=[]; }
-
-/* tiny early text glitch */
-function tinyTextBug(){
-  const it = setInterval(()=>{
-    if (document.hidden) return;
-    const pool = [title, tagline, heroText];
-    const el = pool[Math.floor(Math.random()*pool.length)];
-    const orig = el.getAttribute('data-orig') || el.textContent;
-    let gl = orig.split('').map(ch => Math.random()<0.08 ? randomChar() : ch).join('');
-    el.textContent = gl;
-    setTimeout(()=> el.textContent = orig, 600);
-  }, 1300);
-  intervals.push(it);
+// ==================== INICIAR PEDIDO (TRIGGER DO HACK) ====================
+function iniciarPedido(pizza) {
+  if (gameState.phase !== 'normal') return;
+  
+  gameState.phase = 'hacking';
+  
+  // Mostrar loading falso
+  const site = document.getElementById('pizzariaSite');
+  const btn = event.target;
+  btn.textContent = 'Processando...';
+  btn.disabled = true;
+  
+  setTimeout(() => {
+    btn.textContent = 'ERRO';
+    btn.style.background = '#666';
+    iniciarSequenciaHack();
+  }, 1500);
 }
 
-/* start pressing / clicking things randomly */
-function startAutoPresses(){
-  if (hijack) return;
-  hijack = true;
-  site.classList.add('tremble');
-  const ipresser = setInterval(()=>{
-    if (document.hidden) return;
-    const pool = items.concat([searchBtn]);
-    const target = pool[Math.floor(Math.random()*pool.length)];
-    target.classList.add('press-flash');
-    setTimeout(()=> target.classList.remove('press-flash'), 180);
+// ==================== SEQUÊNCIA DE HACK ====================
+function iniciarSequenciaHack() {
+  const site = document.getElementById('pizzariaSite');
+  
+  // Fase 1: Pequenos glitches (2s)
+  setTimeout(() => {
+    site.classList.add('glitch');
+    document.querySelectorAll('.pizza-card').forEach(card => {
+      if (Math.random() > 0.5) card.style.filter = 'hue-rotate(180deg)';
+    });
+  }, 2000);
+  
+  // Fase 2: Texto corrompido (4s)
+  setTimeout(() => {
+    document.querySelectorAll('h1, h2, h3').forEach(el => {
+      const text = el.textContent;
+      el.textContent = text.split('').map(c => Math.random() > 0.7 ? String.fromCharCode(Math.floor(Math.random() * 94) + 33) : c).join('');
+    });
+  }, 4000);
+  
+  // Fase 3: Mais corrupção (6s)
+  setTimeout(() => {
+    site.classList.remove('glitch');
+    site.classList.add('corrupted');
+    document.querySelectorAll('.btn-order').forEach(btn => {
+      btn.textContent = 'ACESSO_NEGADO';
+      btn.style.background = '#000';
+    });
+  }, 6000);
+  
+  // Fase 4: Mensagens de erro (8s)
+  setTimeout(() => {
+    mostrarErroPopup('Erro do Sistema', 'Falha ao conectar com servidor de pedidos.\n\nCódigo: 0xHACKED\nIP: 185.220.101.47');
+  }, 8000);
+  
+  // Fase 5: Segundo erro (10s)
+  setTimeout(() => {
+    mostrarErroPopup('ALERTA DE SEGURANÇA', 'Atividade suspeita detectada.\door ativo: backdoor.php\nFirewall: DESABILITADO\nExfiltração: EM PROGRESSO');
+  }, 10000);
+  
+  // Fase 6: Tela azul (12s)
+  setTimeout(() => {
+    mostrarBSOD();
+  }, 12000);
+}
 
-    if (target === searchBtn){
-      autoTypeAndSubmitRand();
-    } else {
-      // temporarily scramble text
-      const orig = target.textContent;
-      target.textContent = orig.split('').map(ch => Math.random()<0.25? randomChar(): ch).join('');
-      setTimeout(()=> target.textContent = orig, 900);
+function mostrarErroPopup(titulo, mensagem) {
+  const popup = document.createElement('div');
+  popup.className = 'error-popup';
+  popup.innerHTML = `
+    <div class="error-title">${titulo}</div>
+    <div class="error-content">
+      <div class="error-icon">⚠️</div>
+      <div style="flex:1;white-space:pre-wrap">${mensagem}</div>
+    </div>
+    <div class="error-buttons">
+      <button class="error-btn" onclick="this.closest('.error-popup').remove()">OK</button>
+    </div>
+  `;
+  document.body.appendChild(popup);
+  
+  setTimeout(() => popup.remove(), 4000);
+}
+
+function mostrarBSOD() {
+  const bsod = document.getElementById('bsod');
+  bsod.style.display = 'flex';
+  
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 15) + 5;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      setTimeout(() => {
+        bsod.style.display = 'none';
+        iniciarBootSequence();
+      }, 1500);
     }
-  }, 750);
-  intervals.push(ipresser);
+    document.getElementById('bsodCounter').textContent = progress;
+  }, 300);
 }
 
-/* random char set */
-function randomChar(){
-  const s = "_*^#@$%?<>/\\0123456789";
-  return s[Math.floor(Math.random()*s.length)];
-}
-
-/* fake typing into search and inline "submit" */
-function autoTypeAndSubmitRand(){
-  const queries = ['promo', 'historia', 'entrega atrasada', 'luiz'];
-  const q = queries[Math.floor(Math.random()*queries.length)];
-  typeInto(searchInput, q, 80, ()=> {
-    const prev = heroText.textContent;
-    heroText.textContent = 'Pesquisando: "'+q+'" ...';
-    flashIt();
-    setTimeout(()=> heroText.textContent = 'Nenhum resultado confiável', 900);
-    setTimeout(()=> heroText.textContent = prev, 1700);
-  });
-}
-
-/* typing helper */
-function typeInto(el, text, speed=90, cb){
-  el.value = '';
-  let i=0;
-  const t = setInterval(()=> {
-    if (document.hidden) return;
-    el.value += text[i++] || '';
-    if (i>=text.length){ clearInterval(t); if (cb) cb(); }
-  }, speed);
-  intervals.push(t);
-}
-
-/* small flash */
-function flashIt(){ flash.style.display='block'; setTimeout(()=> flash.style.display='none', 120); }
-
-/* ALERT: realistic hacker warning (no explicit "simulation" text) */
-function showHackerAlert(){
-  const ov = document.createElement('div');
-  ov.className = 'fullscreen';
-  ov.style.background = 'linear-gradient(90deg, rgba(200,20,20,0.92), rgba(100,0,0,0.9))';
-  ov.innerHTML = `<div style="max-width:92vw;">
-    <div style="font-size:1.2rem;font-weight:bold;margin-bottom:8px;">🚨 ALERTA: ATIVIDADE NÃO AUTORIZADA DETECTADA</div>
-    <div style="margin-bottom:12px;">Recomendamos que saia desta página. Integridade dos arquivos comprometida.</div>
-  </div>`;
-  document.body.appendChild(ov);
-  let flashes = 0;
-  const ff = setInterval(()=> {
-    ov.style.opacity = (flashes % 2 === 0) ? '1' : '0.4';
-    flashes++;
-    if (flashes>6){ clearInterval(ff); ov.remove(); }
-  }, 330);
-}
-
-/* HACKER "fala" (texto typed) */
-function hackerTalkSequence(){
-  const overlay = document.createElement('div');
-  overlay.className = 'fullscreen';
-  overlay.style.background = 'rgba(0,0,0,0.92)';
-  overlay.innerHTML = `<div style="max-width:92vw;color:#9ff"><div id="hackLine" style="font-family:monospace;font-size:1rem"></div></div>`;
-  document.body.appendChild(overlay);
-
-  const lines = [
-    'olá, usuário.',
-    'eu detectei atividade neste dispositivo.',
-    'eu tenho informações relevantes.',
-    'algo a dizer?'
+// ==================== BOOT SEQUENCE ====================
+function iniciarBootSequence() {
+  const site = document.getElementById('pizzariaSite');
+  const bootScreen = document.getElementById('bootScreen');
+  
+  site.style.display = 'none';
+  bootScreen.style.display = 'block';
+  
+  const bootMessages = [
+    "SISTEMA OPERACIONAL PIZZARIA v3.14",
+    "Carregando kernel...",
+    "Inicializando drivers...",
+    "",
+    "[OK] CPU: Intel Core i3-2100 @ 3.10GHz",
+    "[OK] RAM: 4096 MB",
+    "[OK] HDD: 500 GB SATA",
+    "",
+    "Verificando integridade do sistema...",
+    "...",
+    "[AVISO] Checksums não correspondem para 47 arquivos",
+    "[ERRO] Último login: data/hora corrompida",
+    "[AVISO] Processo desconhecido detectado (PID: 6661)",
+    "[ERRO] Backdoor detectado: backdoor.php",
+    "[ERRO] Firewall desabilitado por invasor",
+    "[ERRO] Dados exfiltrados: 2.3 GB para 185.220.101.47",
+    "",
+    "Tentando recuperar do último checkpoint...",
+    "Restaurando sistema de arquivos...",
+    "",
+    "[OK] Sistema inicializado em modo de recuperação",
+    "Bem-vindo ao Sistema Interno da Pizzaria do Luiz",
+    "",
+    "ALERTA: Sistema foi comprometido. Inicie investigação imediatamente.",
+    "",
+    "Iniciando interface gráfica..."
   ];
-  let li = 0;
-  function typeLine(text, cb){
-    const el = document.getElementById('hackLine');
-    el.textContent = '';
-    let i=0;
-    const tt = setInterval(()=> {
-      el.textContent += text[i++] || '';
-      if (i>text.length) { clearInterval(tt); setTimeout(cb, 700); }
-    }, 90);
-  }
-  function next(){
-    if (li >= lines.length){
-      setTimeout(()=> showFakeInputGlitch(overlay), 400);
+  
+  let lineIndex = 0;
+  
+  function typeLine() {
+    if (lineIndex >= bootMessages.length) {
+      setTimeout(() => {
+        bootScreen.style.display = 'none';
+        iniciarSistemaInvestigacao();
+      }, 1000);
       return;
     }
-    typeLine(lines[li++], next);
+    
+    const line = bootMessages[lineIndex];
+    bootScreen.innerHTML += line + '\n';
+    bootScreen.scrollTop = bootScreen.scrollHeight;
+    lineIndex++;
+    
+    const delay = line === '' ? 100 : (line.startsWith('[') ? 200 : 300);
+    setTimeout(typeLine, delay);
   }
-  next();
+  
+  typeLine();
 }
 
-/* Show an input that "bugs" (characters scramble and don't send) */
-function showFakeInputGlitch(overlay){
-  const wrap = document.createElement('div');
-  wrap.style.marginTop = '14px';
-  wrap.innerHTML = `<input id="fakeInput" placeholder="responda..." style="padding:8px;width:86%" /><button id="fakeSend" style="padding:8px;margin-left:6px">Enviar</button>
-    <div id="fakeHint" style="margin-top:8px;color:#f88"></div>`;
-  overlay.querySelector('div').appendChild(wrap);
-
-  const inp = document.getElementById('fakeInput');
-  const btn = document.getElementById('fakeSend');
-  const hint = document.getElementById('fakeHint');
-
-  function glitchAndReturn(){
-    const v = inp.value || '...';
-    inp.value = v.split('').map(ch => Math.random()<0.4? randomChar(): ch).join('');
-    hint.textContent = 'erro de transmissão...';
-    setTimeout(()=> {
-      overlay.remove();
-      startAutoPresses();
-      startWorseChaos();
-    }, 900);
-  }
-  btn.addEventListener('click', glitchAndReturn);
-  inp.addEventListener('keydown', (e)=> { if (e.key === 'Enter') glitchAndReturn(); });
+// ==================== SISTEMA DE INVESTIGAÇÃO ====================
+function iniciarSistemaInvestigacao() {
+  gameState.phase = 'investigation';
+  document.getElementById('investigationSystem').style.display = 'block';
+  document.getElementById('progressTracker').style.display = 'block';
+  
+  inicializarDesktop();
+  atualizarRelogio();
+  setInterval(atualizarRelogio, 1000);
 }
 
-/* escalate chaos (letters replace, overlays) */
-function startWorseChaos(){
-  site.classList.add('glitch');
-  const bigGlitch = setInterval(()=>{
-    if (document.hidden) return;
-    const parts = [title,tagline,heroText].concat(items);
-    parts.forEach(el=>{
-      const orig = el.getAttribute('data-orig') || el.textContent;
-      const replacement = orig.split('').map(ch => (Math.random()<0.35? randomChar():ch)).join('');
-      el.textContent = replacement;
-    });
-    setTimeout(()=> {
-      parts.forEach(el=>{
-        const orig = el.getAttribute('data-orig') || el.textContent;
-        const semi = orig.split('').map(ch => (Math.random()<0.12? '_': ch)).join('');
-        el.textContent = semi;
-      });
-    }, 700);
-  }, 1000);
-  intervals.push(bigGlitch);
-
-  const overlayer = setInterval(()=>{
-    if (document.hidden) return;
-    const overlay = document.createElement('div');
-    overlay.style.position = 'absolute';
-    overlay.style.left = (20 + Math.random()*240) + 'px';
-    overlay.style.top = (60 + Math.random()*340) + 'px';
-    overlay.style.background = '#0b0b10';
-    overlay.style.color = '#d6e9ff';
-    overlay.style.padding = '8px';
-    overlay.style.fontFamily = 'monospace';
-    overlay.style.fontSize = '0.82rem';
-    overlay.style.zIndex = 9999;
-    overlay.textContent = 'ERR: transmissão instável';
-    document.body.appendChild(overlay);
-    setTimeout(()=> overlay.remove(), 1600 + Math.random()*1600);
-  }, 700);
-  intervals.push(overlayer);
+function atualizarRelogio() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  document.getElementById('timeDisplay').textContent = `${h}:${m}`;
 }
 
-/* BSOD-like final screen offering restart (real reload) */
-function triggerBlueScreen(){
-  clearAll();
-  const blue = document.createElement('div');
-  blue.className = 'fullscreen blue';
-  blue.innerHTML = `<div>
-    <div style="font-size:1.3rem;font-weight:bold;margin-bottom:10px;">ERRO CRÍTICO</div>
-    <div>Integridade do site comprometida.<br>Reinicie para tentar reparar.</div>
-    <div style="margin-top:18px;">
-      <button id="restartBtn" style="padding:10px 16px;border:none;background:#ffdcb3;color:#7a3000;font-weight:bold;cursor:pointer">Reiniciar site</button>
-    </div>
-    <div style="margin-top:12px;font-size:0.85rem;opacity:0.9">Código: 0xFAKE_HACK</div>
-  </div>`;
-  document.body.appendChild(blue);
-  document.getElementById('restartBtn').addEventListener('click', ()=>{
-    try { sessionStorage.setItem('mini_hack_restarted','1'); } catch(e){}
-    location.reload();
-  });
-}
-
-/* AFTER REAL RELOAD: black screen then big hacked site with mini-google */
-function afterRealReload(){
-  try {
-    if (sessionStorage.getItem('mini_hack_restarted') === '1'){
-      sessionStorage.removeItem('mini_hack_restarted');
-      const black = document.createElement('div');
-      black.className = 'fullscreen black';
-      black.innerHTML = `<div style="font-size:1rem;">... reiniciando sistema do site ...</div>`;
-      document.body.appendChild(black);
-      setTimeout(()=> {
-        black.remove();
-        buildBigSite();
-      }, 1300);
-      return true;
-    }
-  } catch(e){}
-  return false;
-}
-
-/* BUILD BIG SITE (post-restart) */
-function buildBigSite(){
-  document.querySelectorAll('.site').forEach(n=>n.remove());
-  const big = document.createElement('div');
-  big.className = 'big-site';
-  big.innerHTML = `
-    <header style="display:flex;justify-content:space-between;align-items:center">
-      <div style="display:flex;gap:10px;align-items:center">
-        <div class="pizza" style="width:48px;height:48px">PL</div>
-        <div>
-          <div style="font-weight:bold;font-size:1.1rem">Pizzaria do Luiz — Sistema (Versão HACKED)</div>
-          <div style="font-size:0.85rem;color:#5a3a20">Interface retro — modo investigativo</div>
-        </div>
-      </div>
-      <div>
-        <button id="devModeBtn" class="btn">Entrar no modo desenvolvedor</button>
-      </div>
-    </header>
-
-    <div class="mini-google">
-      <div style="font-weight:bold;margin-bottom:6px">Pesquisar no site</div>
-      <div style="display:flex;gap:6px">
-        <input id="miniSearch" placeholder="Pesquisar..." style="flex:1;padding:8px" />
-        <button id="miniSearchBtn" class="btn">Buscar</button>
-      </div>
-      <div class="results" id="searchResults" style="margin-top:10px"></div>
-    </div>
-
-    <div id="mainArea" style="margin-top:12px">
-      <div style="font-size:0.95rem;color:#3a2a1a">Use a busca pra encontrar o <strong>FireWall Client</strong>. Segundo logs, este cliente não foi comprometido.</div>
-    </div>
-  `;
-  document.body.appendChild(big);
-
-  document.getElementById('miniSearchBtn').addEventListener('click', performMiniSearch);
-  document.getElementById('miniSearch').addEventListener('keydown', (e)=> { if (e.key === 'Enter') performMiniSearch(); });
-  document.getElementById('devModeBtn').addEventListener('click', ()=> openDevMode(null, true));
-  setTimeout(()=> showSearchResults('firewall'), 700);
-}
-
-/* perform search */
-function performMiniSearch(){
-  const q = (document.getElementById('miniSearch').value || '').toLowerCase();
-  if (q.includes('firewall') || q.includes('fire') || q.includes('client')) {
-    showSearchResults(q);
-  } else {
-    const r = document.getElementById('searchResults');
-    r.innerHTML = `<div style="color:#666">Resultados fracos. Tente: <em>FireWall Client</em></div>`;
-  }
-}
-
-/* show results including FireWall Client link */
-function showSearchResults(q){
-  const r = document.getElementById('searchResults');
-  r.innerHTML = '';
-  const link = document.createElement('a');
-  link.textContent = 'FireWall Client — cliente offline (não comprometido)';
-  link.addEventListener('click', ()=> openFirewallClient());
-  r.appendChild(link);
-
-  const other = document.createElement('div');
-  other.innerHTML = `<div style="margin-top:8px;color:#555;font-size:0.9rem">Outros:<br> - Logs antigos<br> - Fotos do cardápio (corrompidas)</div>`;
-  r.appendChild(other);
-}
-
-/* OPEN FIREWALL CLIENT (contains puzzle) */
-function openFirewallClient(){
-  const area = document.getElementById('mainArea');
-  area.innerHTML = `
-    <div style="margin-top:12px">
-      <div style="font-weight:bold">FireWall Client</div>
-      <div style="margin-top:8px;color:#222">Status: <strong style="color:#d65">Em recuperação</strong></div>
-      <div style="margin-top:8px;font-family:monospace;background:#f4f4f4;padding:10px;border:1px solid #ddd">
-        -- LOG RECUPERADO --<br>
-        HACKER_IP = "203.0.113.77"  -- (IP de teste; parte do enigma)<br>
-        -- Para autorizar bloqueio execute o comando de ban abaixo no console do cliente --<br>
-        -- Exemplo (pseudo-Lua): ban_ip("203.0.113.77")
-      </div>
-
-      <div style="margin-top:10px">
-        <div style="font-weight:bold;margin-bottom:6px">Console (escreva o comando exato)</div>
-        <div class="terminal" id="terminal">
-          <div id="termOutput">> </div>
-        </div>
-        <div style="margin-top:8px;display:flex;gap:8px">
-          <input id="codeInput" placeholder='ex: ban_ip("203.0.113.77")' style="flex:1;padding:8px" />
-          <button id="runCodeBtn" class="btn">Executar</button>
-        </div>
-        <div id="consoleMsg" style="margin-top:8px;color:#a33;font-weight:bold"></div>
-      </div>
-    </div>
-  `;
-  document.getElementById('runCodeBtn').addEventListener('click', ()=> runUserCode());
-  document.getElementById('codeInput').addEventListener('keydown', (e)=> { if (e.key==='Enter') runUserCode(); });
-}
-
-/* OPEN DEV MODE */
-function openDevMode(prefill=null, fromButton=false){
-  const modal = document.createElement('div');
-  modal.style.position='fixed';
-  modal.style.left='6%';
-  modal.style.top='8%';
-  modal.style.width='88%';
-  modal.style.maxWidth='820px';
-  modal.style.height='76%';
-  modal.style.background='#071117';
-  modal.style.color='#bfe';
-  modal.style.zIndex=100001;
-  modal.style.padding='12px';
-  modal.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div style="font-weight:bold">Modo Desenvolvedor — Firewall</div>
-      <div style="cursor:pointer;color:#f88" id="closeDev">Fechar</div>
-    </div>
-    <div style="margin-top:8px;font-family:monospace">
-      <div>Você entrou no cliente dev. O firewall do invasor aceita um script em <em>pseudo-Lua</em>.</div>
-      <pre style="margin-top:8px;background:#00100a;padding:8px;border:1px solid #023">-- firewall snippet -- 
-if firewall_active == true then
-  -- bloqueie o invasor aqui
-end
-      </pre>
-      <div style="margin-top:8px">Dica: o IP do invasor está no FireWall Client (procure antes de executar).</div>
-
-      <div style="margin-top:12px">
-        <input id="devInput" placeholder='escreva o comando exato, ex: ban_ip("203.0.113.77")' style="width:100%;padding:8px" />
-        <div style="margin-top:8px;display:flex;gap:8px">
-          <button id="devRun" class="btn">Executar</button>
-          <button id="devAutoHint" class="btn">Mostrar dica</button>
-        </div>
-        <div id="devMsg" style="margin-top:8px;color:#ffbebe;font-weight:bold"></div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-  modal.querySelector('#closeDev').addEventListener('click', ()=> modal.remove());
-  modal.querySelector('#devRun').addEventListener('click', ()=> {
-    const code = (document.getElementById('devInput').value || '').trim();
-    validateBanCode(code, modal);
-  });
-  modal.querySelector('#devAutoHint').addEventListener('click', ()=> {
-    alert('Dica: procure FireWall Client — o IP de teste é 203.0.113.77 (documentação/teste).');
-  });
-  if (prefill) document.getElementById('devInput').value = prefill;
-}
-
-/* VALIDATE USER CODE (safe, purely string check) */
-function runUserCode(){
-  const code = (document.getElementById('codeInput').value || '').trim();
-  validateBanCode(code);
-}
-
-function validateBanCode(code, modal=null){
-  const term = document.getElementById('termOutput');
-  const outMsg = document.getElementById('consoleMsg');
-  outMsg.textContent = '';
-  const expected = `ban_ip("203.0.113.77")`;
-  if (code === expected){
-    if (term) term.textContent += '\n> ' + code + '\n> OK: IP banido (simulação)\n';
-    if (outMsg) outMsg.style.color = '#080';
-    if (outMsg) outMsg.textContent = 'Sucesso: IP banido. Missão cumprida ✅';
-    setTimeout(()=> showVictorySequence(), 700);
-    if (modal) modal.remove();
-  } else {
-    if (term) term.textContent += '\n> ' + code + '\n> ERRO: comando inválido\n';
-    if (outMsg) outMsg.style.color = '#a33';
-    if (outMsg) outMsg.textContent = 'Comando inválido. Verifique o formato exato.';
-    const inp = modal ? modal.querySelector('#devInput') : document.getElementById('codeInput');
-    if (inp){
-      const orig = inp.value;
-      inp.value = orig.split('').map(ch => Math.random()<0.25? randomChar(): ch).join('');
-      setTimeout(()=> inp.value = orig, 900);
-    }
-  }
-}
-
-/* victory */
-function showVictorySequence(){
-  const badge = document.createElement('div');
-  badge.className = 'victory';
-  badge.style.position='fixed';
-  badge.style.right='12px';
-  badge.style.top='12px';
-  badge.style.zIndex=110000;
-  badge.textContent = 'Missão cumprida: invasor banido ✅';
-  document.body.appendChild(badge);
-  setTimeout(()=> badge.remove(), 6000);
-
-  let count = 0;
-  const sp = setInterval(()=> {
-    spawnVictoryPopup();
-    count++;
-    if (count>6) clearInterval(sp);
-  }, 500);
-}
-
-function spawnVictoryPopup(){
-  const p = document.createElement('div');
-  p.className = 'popup';
-  const w = Math.min(300, window.innerWidth - 40);
-  const h = 150;
-  p.style.left = (10 + Math.random()*(window.innerWidth - w - 20)) + 'px';
-  p.style.top = (50 + Math.random()*(window.innerHeight - h - 80)) + 'px';
-  p.innerHTML = `<div class="title">sistema: sucesso</div><div class="body">IP bloqueado com êxito.</div><div class="close">×</div>`;
-  document.body.appendChild(p);
-  p.querySelector('.close').addEventListener('click', ()=> p.remove());
-  p.animate([{transform:'scale(.8) translateY(-6px)',opacity:0},{transform:'scale(1) translateY(0)',opacity:1}],{duration:220,fill:'forwards',easing:'ease-out'});
-}
-
-/* spawn popup (used after restart earlier in flow) */
-function spawnPopup(){
-  const p = document.createElement('div');
-  p.className = 'popup';
-  const w = Math.min(300, window.innerWidth - 40);
-  const h = 150;
-  p.style.left = (10 + Math.random()*(window.innerWidth - w - 20)) + 'px';
-  p.style.top = (50 + Math.random()*(window.innerHeight - h - 80)) + 'px';
-  const title = 'janela_'+Math.floor(Math.random()*9999)+'.sys';
-  p.innerHTML = `<div class="title">${title}</div><div class="body">init...<br><pre style="color:#cfe8ff;font-size:0.86rem">${randomPopupText()}</pre></div><div class="close">×</div>`;
-  document.body.appendChild(p);
-  p.querySelector('.close').addEventListener('click', ()=> p.remove());
-  p.animate([{transform:'scale(.8) translateY(-6px)',opacity:0},{transform:'scale(1) translateY(0)',opacity:1}],{duration:220,fill:'forwards',easing:'ease-out'});
-}
-
-function randomPopupText(){
-  const arr = [
-    'RECUPERANDO... fragmentos',
-    'LOG: conexões suspeitas',
-    'ALERTA: processo isolado',
-    'CHECANDO INTEGRIDADE...'
+function inicializarDesktop() {
+  const desktop = document.getElementById('desktop');
+  const icons = [
+    {name: 'Emails', icon: '📧', action: () => abrirEmails()},
+    {name: 'Arquivos', icon: '📁', action: () => abrirArquivos()},
+    {name: 'Logs', icon: '📊', action: () => abrirLogs()},
+    {name: 'Terminal', icon: '⌨️', action: () => abrirTerminal()},
+    {name: 'Backups', icon: '💾', action: () => abrirBackups()},
+    {name: 'Código', icon: '📝', action: () => abrirCodigo()},
+    {name: 'Documentos', icon: '📄', action: () => abrirDocumentos()},
+    {name: 'Ajuda', icon: '❓', action: () => abrirAjuda()}
   ];
-  return arr[Math.floor(Math.random()*arr.length)];
+  
+  icons.forEach(iconData => {
+    const icon = document.createElement('div');
+    icon.className = 'desktop-icon';
+    icon.innerHTML = `
+      <div class="icon-img">${iconData.icon}</div>
+      <div class="icon-label">${iconData.name}</div>
+    `;
+    icon.addEventListener('dblclick', iconData.action);
+    desktop.appendChild(icon);
+  });
 }
 
-/* ================= START SEQUENCE ONLOAD ================= */
-window.addEventListener('load', ()=>{
-  [title,tagline,heroText].forEach(el=> el.setAttribute('data-orig', el.textContent));
-  const after = afterRealReload();
-  if (!after){
-    sched(tinyTextBug, t_text_bug);
-    sched(startAutoPresses, t_presses);
-    sched(showHackerAlert, t_alert);
-    sched(()=> hackerTalkSequence(), t_hacker_talk_start);
-    sched(triggerBlueScreen, t_bsod);
+let windowZIndex = 100;
+let windows = [];
+
+function criarJanela(titulo, conteudo, largura = 600, altura = 400) {
+  const win = document.createElement('div');
+  win.className = 'window';
+  win.style.width = largura + 'px';
+  win.style.height = altura + 'px';
+  win.style.left = (100 + windows.length * 30) + 'px';
+  win.style.top = (80 + windows.length * 30) + 'px';
+  
+  win.innerHTML = `
+    <div class="window-title">
+      <span>${titulo}</span>
+      <div class="window-controls">
+        <div class="window-btn minimize">_</div>
+        <div class="window-btn close">×</div>
+      </div>
+    </div>
+    <div class="window-content">${conteudo}</div>
+  `;
+  
+  document.getElementById('investigationSystem').appendChild(win);
+  windows.push(win);
+  
+  const titleBar = win.querySelector('.window-title');
+  tornarArrastavel(win, titleBar);
+  
+  win.querySelector('.close').onclick = () => {
+    win.style.display = 'none';
+    atualizarTaskbar();
+  };
+  
+  win.querySelector('.minimize').onclick = () => {
+    win.style.display = 'none';
+    atualizarTaskbar();
+  };
+  
+  win.onclick = () => {
+    windows.forEach(w => w.classList.remove('active'));
+    win.classList.add('active');
+    win.style.zIndex = ++windowZIndex;
+  };
+  
+  win.style.display = 'flex';
+  win.style.zIndex = ++windowZIndex;
+  win.classList.add('active');
+  
+  atualizarTaskbar();
+  return win;
+}
+
+function tornarArrastavel(elemento, handle) {
+  let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+  handle.onmousedown = iniciarArraste;
+  
+  function iniciarArraste(e) {
+    e.preventDefault();
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    document.onmouseup = pararArraste;
+    document.onmousemove = arrastar;
   }
-});
+  
+  function arrastar(e) {
+    e.preventDefault();
+    pos1 = pos3 - e.clientX;
+    pos2 = pos4 - e.clientY;
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    elemento.style.top = (elemento.offsetTop - pos2) + 'px';
+    elemento.style.left = (elemento.offsetLeft - pos1) + 'px';
+  }
+  
+  function pararArraste() {
+    document.onmouseup = null;
+    document.onmousemove = null;
+  }
+}
 
-/* small console hint */
-console.log('Mini-jogo: encontre o FireWall Client e digite ban_ip(\"203.0.113.77\") para completar (simulação).');
+function atualizarTaskbar() {
+  const taskbarItems = document.getElementById('taskbarItems');
+  taskbarItems.innerHTML = '';
+  
+  windows.forEach(win => {
+    const titulo = win.querySelector('.window-title span').textContent;
+    const item = document.createElement('div');
+    item.className = 'taskbar-item';
+    if (win.style.display === 'flex') item.classList.add('active');
+    item.textContent = titulo;
+    item.onclick = () => {
+      if (win.style.display === 'none') {
+        win.style.display = 'flex';
+        win.style.zIndex = ++windowZIndex;
+      }
+      windows.forEach(w => w.classList.remove('active'));
+      win.classList.add('active');
+    };
+    taskbarItems.appendChild(item);
+  });
+}
 
+// ==================== EMAILS ====================
+function abrirEmails() {
+  const conteudo = `
+    <div style="display:flex;height:100%">
+      <div style="width:200px;border-right:1px solid #ccc;padding:8px;overflow-y:auto">
+        <h3 style="margin-bottom:12px">Caixa de Entrada</h3>
+        <div class="file-list" id="emailList"></div>
+      </div>
+      <div style="flex:1;padding:12px;overflow-y:auto" id="emailContent">
+        <p style="color:#999">Selecione um email</p>
+      </div>
+    </div>
+  `;
+  
+  const win = criarJanela('📧 Emails', conteudo, 800, 500);
+  
+  const emails = [
+    {
+      from: 'ti@pizzariadoluiz.com.br',
+      to: 'gerencia@pizzariadoluiz.com.br',
+      subject: 'RE: Atualização do sistema',
+      date: '15/10/2024 14:32',
+      body: `Prezado Luiz,\n\nInstalei as atualizações mas notei:\n\n- Processo desconhecido consumindo 78% CPU\n- Conexões para IP: 185.220.101.47\n- Arquivos modificados em /var/www/admin/\n\nRecomendo verificação urgente!\n\nCarlos - TI`,
+      clue: 'email1'
+    },
+    {
+      from: 'marcos.silva@pizzariadoluiz.com.br',
+      to: 'luiz@pizzariadoluiz.com.br',
+      subject: 'Sobre a demissão',
+      date: '10/09/2024 16:45',
+      body: `Luiz,\n\nNão acredito que me demitiu depois de 8 anos.\nEu construí TUDO do zero.\n\nVocê vai se arrepender.\nEu tenho acesso a TUDO.\nCada linha de código, cada senha, cada backup.\n\nVocê vai entender o que perdeu.\n\nMarcos Silva\nEx-Desenvolvedor Sênior`,
+      clue: 'email1'
+    },
+    {
+      from: 'noreply@sistema.local',
+      to: 'admin@pizzariadoluiz.com.br',
+      subject: '[ALERTA] Acesso não autorizado',
+      date: '16/10/2024 03:47',
+      body: `ALERTA DE SEGURANÇA\n\n[TIMESTAMP: 2024-10-16 03:47:22]\n\nIP: 185.220.101.47\nLocalização: Tor (Alemanha)\nArquivos acessados: 127\nDados exfiltrados: 2.3 GB\n\nFirewall: DESABILITADO\n\nInvestigue imediatamente!`,
+      clue: 'email1'
+    }
+  ];
+  
+  const emailList = win.querySelector('#emailList');
+  emails.forEach(email => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+    item.innerHTML = `<div style="font-size:10px">${email.date.split(' ')[0]}</div><div style="flex:1;font-size:12px;font-weight:bold">${email.subject}</div>`;
+    item.onclick = () => {
+      emailList.querySelectorAll('.file-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      mostrarEmail(email, win);
+    };
+    emailList.appendChild(item);
+  });
+}
+
+function mostrarEmail(email, win) {
+  const content = win.querySelector('#emailContent');
+  content.innerHTML = `
+    <div class="email-header">
+      <div class="email-field"><strong>De:</strong> ${email.from}</div>
+      <div class="email-field"><strong>Para:</strong> ${email.to}</div>
+      <div class="email-field"><strong>Assunto:</strong> ${email.subject}</div>
+      <div class="email-field"><strong>Data:</strong> ${email.date}</div>
+    </div>
+    <div style="white-space:pre-wrap;line-height:1.6">${email.body}</div>
+  `;
+  if (email.clue) encontrarPista(email.clue);
+}
+
+// ==================== ARQUIVOS ====================
+function abrirArquivos() {
+  const conteudo = `
+    <div style="display:flex;height:100%">
+      <div style="width:250px;border-right:1px solid #ccc;padding:8px;overflow-y:auto">
+        <div class="folder-tree" id="folderTree"></div>
+      </div>
+      <div style="flex:1;padding:12px;overflow-y:auto" id="fileContent">
+        <p style="color:#999">Selecione um arquivo</p>
+      </div>
+    </div>
+  `;
+  
+  const win = criarJanela('📁 Arquivos', conteudo, 800, 500);
+  
+  const arquivos = {
+    'Sistema': {
+      '.secret_note': `Nota pessoal - Marcos Silva\n\nHoje é meu último dia. 8 anos jogados fora.\n\nLuiz acha que pode me substituir?\nVamos ver como se sai sem mim.\n\nDeixei um presente no código.\nTimer: 16/10/2024 às 02:00\n\nAcesso: 185.220.101.47 (Tor)\nChave: RevengePizza2024\n\nEle vai aprender a valorizar.\n\nMensagem cifrada:\nTWFyY29zU2lsdmFSZXZlbmdlMjAyNA==`,
+      'access.log': `[2024-10-15 23:48] LOGIN root from 185.220.101.47 - SUCCESS\n[2024-10-16 00:15] FILE_ACCESS /var/www/admin/users.db\n[2024-10-16 02:12] COMMAND_EXEC 'wget payload.sh'\n[2024-10-16 02:13] COMMAND_EXEC './payload.sh'\n[2024-10-16 03:47] FIREWALL DISABLED\n[2024-10-16 03:48] DATA_EXFIL 2.3GB to 185.220.101.47`
+    }
+  };
+  
+  const tree = win.querySelector('#folderTree');
+  Object.keys(arquivos).forEach(pasta => {
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="folder-item">📁 ${pasta}</div>`;
+    tree.appendChild(div);
+    
+    Object.keys(arquivos[pasta]).forEach(arquivo => {
+      const fileDiv = document.createElement('div');
+      fileDiv.className = 'folder-item';
+      fileDiv.style.marginLeft = '20px';
+      fileDiv.innerHTML = `📄 ${arquivo}`;
+      fileDiv.onclick = () => {
+        tree.querySelectorAll('.folder-item').forEach(i => i.classList.remove('selected'));
+        fileDiv.classList.add('selected');
+        win.querySelector('#fileContent').innerHTML = `<h3>${arquivo}</h3><hr style="margin:12px 0"><pre style="white-space:pre-wrap;font-family:monospace">${arquivos[pasta][arquivo]}</pre>`;
+        if (arquivo === '.secret_note') encontrarPista('cipher1');
+        if (arquivo === 'access.log') encontrarPista('log1');
+      };
+      tree.appendChild(fileDiv);
+    });
+  });
+}
+
+// ==================== LOGS ====================
+function abrirLogs() {
+  const conteudo = `
+    <h3>Logs do Servidor - Últimas 48h</h3>
+    <hr style="margin:12px 0">
+    <div id="serverLogs"></div>
+  `;
+  
+  const win = criarJanela('📊 Logs', conteudo, 700, 500);
+  
+  const logs = [
+    {time: '15/10 23:48', level: 'WARN', msg: 'Login SSH de IP desconhecido: 185.220.101.47'},
+    {time: '16/10 00:15', level: 'WARN', msg: 'Acesso a arquivos sensíveis detectado'},
+    {time: '16/10 02:12', level: 'ERROR', msg: 'Execução de script externo detectada'},
+    {time: '16/10 02:13', level: 'ERROR', msg: 'Modificação em admin_panel.php'},
+    {time: '16/10 03:47', level: 'ERROR', msg: 'Firewall desabilitado remotamente'},
+    {time: '16/10 03:48', level: 'ERROR', msg: 'Transferência massiva: 2.3GB para IP externo'}
+  ];
+  
+  const logsDiv = win.querySelector('#serverLogs');
+  logs.forEach(log => {
+    const div = document.createElement('div');
+    div.className = 'log-entry';
+    div.innerHTML = `<span class="log-time">${log.time}</span><span class="log-level ${log.level}">[${log.level}]</span><span>${log.msg}</span>`;
+    logsDiv.appendChild(div);
+  });
+  
+  encontrarPista('log1');
+}
+
+// ==================== TERMINAL ====================
+function abrirTerminal() {
+  const conteudo = `<div class="terminal" id="terminalOutput">Sistema Pizzaria v3.14 - Terminal\nDigite 'help' para lista de comandos\n\n$&nbsp;</div>`;
+  
+  const win = criarJanela('⌨️ Terminal', conteudo, 700, 450);
+  
+  const terminal = win.querySelector('#terminalOutput');
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'terminal-input';
+  input.style.position = 'absolute';
+  input.style.bottom = '12px';
+  input.style.left = '30px';
+  
+  win.querySelector('.window-content').appendChild(input);
+  input.focus();
+  
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const cmd = input.value.trim();
+      if (cmd) {
+        executarComando(cmd, terminal);
+        input.value = '';
+      }
+    }
+  });
+}
+
+function executarComando(cmd, terminal) {
+  terminal.innerHTML += cmd + '\n';
+  gameState.commandsExecuted.push(cmd);
+  
+  let output = '';
+  const parts = cmd.split(' ');
+  const command = parts[0].toLowerCase();
+  
+  switch(command) {
+    case 'help':
+      output = `Comandos:\n  ls - Listar arquivos\n  cat [arquivo] - Ler arquivo\n  decrypt [msg] - Decifrar Base64\n  trace [ip] - Rastrear IP\n  whoami - Usuário atual\n  clear - Limpar tela`;
+      break;
+    case 'ls':
+      output = `drwxr-xr-x  sistema/\ndrwxr-xr-x  www/\n-rw-------  .secret_note\n-rw-r--r--  intrusion.log`;
+      break;
+    case 'cat':
+      if (parts[1] === '.secret_note') {
+        output = `Marcos Silva - 10/09/2024\n\nDeixei um presente no código.\nAcesso via Tor: 185.220.101.47\nChave: RevengePizza2024\n\nMensagem:\nTWFyY29zU2lsdmFSZXZlbmdlMjAyNA==`;
+        encontrarPista('cipher1');
+      } else {
+        output = `cat: arquivo não encontrado`;
+      }
+      break;
+    case 'decrypt':
+      if (parts[1] === 'TWFyY29zU2lsdmFSZXZlbmdlMjAyNA==') {
+        output = `Decifrando Base64...\n\nResultado: MarcosSilvaRevenge2024\n\n[PISTA ENCONTRADA]`;
+        encontrarPista('cipher1');
+      } else {
+        output = `Formato inválido`;
+      }
+      break;
+    case 'trace':
+      if (parts[1] === '185.220.101.47') {
+        output = `Rastreando ${parts[1]}...\n\nTipo: Tor Exit Node\nLocalização: Frankfurt, Alemanha\nÚltima atividade: 16/10/2024 03:48\n\nConexões anteriores:\n- Acesso SSH com credenciais roubadas\n- Download de backups\n- Exfiltração de dados`;
+        encontrarPista('log1');
+      } else {
+        output = `IP não encontrado`;
+      }
+      break;
+    case 'whoami':
+      output = 'admin (modo de recuperação)';
+      break;
+    case 'clear':
+      terminal.innerHTML = '$&nbsp;';
+      return;
+    default:
+      output = `Comando não encontrado: ${command}`;
+  }
+  
+  terminal.innerHTML += output + '\n\n$&nbsp;';
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+// ==================== BACKUPS ====================
+function abrirBackups() {
+  const conteudo = `
+    <h3>Gerenciador de Backups</h3>
+    <hr style="margin:12px 0">
+    <p style="color:#d00;font-weight:bold">⚠️ Sistema de backup comprometido</p>
+    <div style="margin-top:16px" class="file-list" id="backupList"></div>
+  `;
+  
+  const win = criarJanela('💾 Backups', conteudo, 700, 500);
+  
+  const backups = [
+    {name: 'full_backup_20241015.tar.gz', status: 'OK', size: '2.3 GB'},
+    {name: 'emergency_restore.backup', status: 'CORROMPIDO', size: '1.8 GB', note: 'Criado por M.Silva em 10/09/2024. Corrompido intencionalmente.'}
+  ];
+  
+  const list = win.querySelector('#backupList');
+  backups.forEach(backup => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+    const cor = backup.status === 'OK' ? '#080' : '#d00';
+    item.innerHTML = `<div style="flex:1"><b>${backup.name}</b><br><small>${backup.size}</small></div><div style="color:${cor}">${backup.status}</div>`;
+    if (backup.note) {
+      item.onclick = () => {
+        alert(backup.note);
+        encontrarPista('backup1');
+      };
+    }
+    list.appendChild(item);
+  });
+}
+
+// ==================== CÓDIGO ====================
+function abrirCodigo() {
+  const conteudo = `
+    <div style="height:100%">
+      <div style="padding:8px;background:#2d2d30;color:#fff;border-bottom:1px solid #000">
+        <span style="padding:4px 12px;background:#1e1e1e;cursor:pointer" onclick="carregarCodigo('backdoor.php')">backdoor.php</span>
+      </div>
+      <div class="code-editor" id="codeContent">// Selecione um arquivo</div>
+    </div>
+  `;
+  
+  criarJanela('📝 Editor de Código', conteudo, 800, 550);
+}
+
+function carregarCodigo(arquivo) {
+  const code = document.getElementById('codeContent');
+  code.innerHTML = `<span class="code-comment">// Backdoor implantado durante ataque</span>
+<span class="code-comment">// Autor: M.S. (Marcos Silva)</span>
+<span class="code-comment">// Data: 16/10/2024 02:13:15</span>
+
+<span class="code-keyword">&lt;?php</span>
+
+$master_key = <span class="code-string">'RevengePizza2024'</span>;
+$c2_server = <span class="code-string">'185.220.101.47'</span>;
+
+<span class="code-keyword">function</span> disable_firewall() {
+    shell_exec(<span class="code-string">'sudo ufw disable'</span>);
+}
+
+<span class="code-comment">// Mensagem do atacante:</span>
+<span class="code-comment">// "Você me demitiu, Luiz."</span>
+<span class="code-comment">// "Este é o preço. - Marcos Silva"</span>
+
+<span class="code-keyword">?&gt;</span>`;
+  
+  encontrarPista('code1');
+}
+
+// ==================== DOCUMENTOS ====================
+function abrirDocumentos() {
+  const conteudo = `
+    <h3>Documentos Internos</h3>
+    <hr style="margin:12px 0">
+    <div class="file-list" id="docList"></div>
+    <div id="docContent" style="margin-top:16px;display:none"></div>
+  `;
+  
+  const win = criarJanela('📄 Documentos', conteudo, 700, 500);
+  
+  const docs = [
+    {
+      name: 'Carta de Demissão - Marcos Silva',
+      content: `<h4>CARTA DE DEMISSÃO</h4>
+        <p><strong>Colaborador:</strong> Marcos Silva<br>
+        <strong>Cargo:</strong> Desenvolvedor Sênior<br>
+        <strong>Data:</strong> 10/09/2024</p>
+        <p>Prezado Marcos,</p>
+        <p>Informamos que devido à reestruturação, seu contrato será encerrado em 10/09/2024.</p>
+        <p>Atenciosamente,<br>Luiz - Proprietário</p>
+        <hr>
+        <p style="background:#fff3cd;padding:12px;margin-top:12px">
+        <strong>[Anotações manuscritas anexadas]</strong><br>
+        "Ele vai se arrepender"<br>
+        "Acesso: 185.220.101.47"<br>
+        "Chave: RevengePizza2024"<br>
+        "Timer: 16/10/2024 02:00"</p>`,
+      clue: 'doc1'
+    },
+    {
+      name: 'Relatório de Incidente',
+      content: `<h4>RELATÓRIO DE INCIDENTE</h4>
+        <p><strong>Data:</strong> 16/10/2024<br>
+        <strong>Tipo:</strong> Ataque interno - Vingança<br>
+        <strong>Gravidade:</strong> CRÍTICA</p>
+        <h4>Evidências:</h4>
+        <ul>
+          <li>IP: 185.220.101.47 (Tor)</li>
+          <li>Chave: RevengePizza2024</li>
+          <li>Assinatura: M.SILVA</li>
+          <li>Mensagem: "Você me demitiu, Luiz"</li>
+        </ul>
+        <p style="background:#f8d7da;padding:12px;color:#721c24;margin-top:12px">
+        <strong>Perpetrador identificado:</strong> Marcos Silva<br>
+        <strong>Motivo:</strong> Vingança por demissão<br>
+        <strong>Método:</strong> Credenciais não revogadas</p>`,
+      clue: 'final'
+    }
+  ];
+  
+  const docList = win.querySelector('#docList');
+  docs.forEach(doc => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+    item.innerHTML = `📄 ${doc.name}`;
+    item.onclick = () => {
+      docList.querySelectorAll('.file-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      win.querySelector('#docContent').innerHTML = doc.content;
+      win.querySelector('#docContent').style.display = 'block';
+      if (doc.clue) encontrarPista(doc.clue);
+    };
+    docList.appendChild(item);
+  });
+}
+
+// ==================== AJUDA ====================
+function abrirAjuda() {
+  const conteudo = `
+    <h3>Sistema de Ajuda</h3>
+    <hr style="margin:12px 0">
+    <h4>🎯 Objetivo</h4>
+    <p>O sistema foi hackeado. Investigue e descubra quem foi o responsável.</p>
+    <h4>🔍 Como Jogar</h4>
+    <ul>
+      <li>Explore todos os aplicativos na área de trabalho</li>
+      <li>Leia emails, documentos e logs</li>
+      <li>Use o terminal (comandos: help, cat, decrypt, trace)</li>
+      <li>Encontre todas as 7 pistas</li>
+      <li>Desvende a identidade do hacker</li>
+    </ul>
+    <h4>💡 Dicas</h4>
+    <ul>
+      <li>Preste atenção em IPs, datas e nomes</li>
+      <li>Procure mensagens cifradas (Base64)</li>
+      <li>Verifique logs de acesso</li>
+      <li>Examine o código-fonte</li>
+    </ul>
+    <p style="background:#d4edda;padding:12px;margin-top:16px">
+    <strong>Boa investigação! 🕵️</strong><br>
+    Tempo estimado: 20-30 minutos
+    </p>
+  `;
+  
+  criarJanela('❓ Ajuda', conteudo, 600, 500);
+}
+
+// ==================== SISTEMA DE PISTAS ====================
+function encontrarPista(pistaId) {
+  if (gameState.cluesFound.has(pistaId)) return;
+  
+  gameState.cluesFound.add(pistaId);
+  
+  const tracker = document.getElementById('progressTracker');
+  const pistaEl = tracker.querySelector(`[data-clue="${pistaId}"]`);
+  if (pistaEl) {
+    pistaEl.classList.remove('hidden');
+    pistaEl.classList.add('found');
+    pistaEl.textContent = pistaEl.textContent.replace('□', '✓');
+  }
+  
+  document.getElementById('clueCount').textContent = gameState.cluesFound.size;
+  
+  if (gameState.cluesFound.size === 7) {
+    setTimeout(mostrarFinalRevelacao, 1500);
+  }
+}
+
+function mostrarFinalRevelacao() {
+  const conteudo = `
+    <div style="text-align:center;padding:20px">
+      <h2 style="color:#d00;margin-bottom:20px">🎭 CASO RESOLVIDO</h2>
+      <div style="text-align:left;max-width:600px;margin:0 auto">
+        <h3>Identidade do Hacker:</h3>
+        <p style="background:#f8d7da;padding:16px;border:2px solid #d00;font-size:18px;font-weight:bold;text-align:center">
+          MARCOS SILVA<br>Ex-Desenvolvedor Sênior
+        </p>
+        <h3 style="margin-top:24px">Cronologia:</h3>
+        <ul style="line-height:1.8">
+          <li><strong>10/09/2024:</strong> Demitido após 8 anos</li>
+          <li><strong>10/09/2024:</strong> Criou backdoor e plano de vingança</li>
+          <li><strong>16/10/2024 02:00:</strong> Executou ataque via Tor</li>
+          <li><strong>16/10/2024 02-04:</strong> Exfiltrou 2.3GB de dados</li>
+        </ul>
+        <h3 style="margin-top:24px">Motivo:</h3>
+        <p style="background:#fff3cd;padding:12px">
+          Vingança pela demissão. Marcos construiu todo o sistema durante 8 anos
+          e foi substituído por um estagiário. Usou credenciais não revogadas
+          para executar ataque de retaliação devastador.
+        </p>
+        <h3 style="margin-top:24px">Evidências:</h3>
+        <ul>
+          <li>✓ Email com ameaças após demissão</li>
+          <li>✓ Logs de acesso via Tor (185.220.101.47)</li>
+          <li>✓ Código malicioso com assinatura M.S.</li>
+          <li>✓ Documentos com plano detalhado</li>
+          <li>✓ Mensagem cifrada: MarcosSilvaRevenge2024</li>
+          <li>✓ Backups corrompidos intencionalmente</li>
+          <li>✓ Relatório identificando perpetrador</li>
+        </ul>
+        <div style="margin-top:32px;padding:20px;background:#000;color:#0f0;font-family:monospace">
+          <strong>PARABÉNS, DETETIVE!</strong><br><br>
+          Você desvendou o mistério!<br>
+          Todas as 7 pistas encontradas.<br><br>
+          Tempo: ${Math.floor((Date.now() - gameState.startTime) / 1000 / 60)} minutos<br><br>
+          Caso encaminhado para polícia cibernética.
+        </div>
+        <button class="btn-order" onclick="location.reload()" style="margin-top:20px;width:100%">
+          Jogar Novamente
+        </button>
+      </div>
+    </div>
+  `;
+  
+  const win = criarJanela('🎯 Investigação Concluída', conteudo, 800, 600);
+  win.style.left = '50%';
+  win.style.top = '50%';
+  win.style.transform = 'translate(-50%, -50%)';
+}
+
+console.log('%c🕵️ PIZZARIA DO LUIZ - JOGO INVESTIGATIVO', 'color:#d00;font-size:20px;font-weight:bold');
+console.log('%cClique em qualquer pizza para começar...', 'color:#f80;font-size:14px');
 </script>
 </body>
 </html>

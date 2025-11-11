@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pizzaria do Luiz — MiniJogo</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#f8f0e0;
+    font-family: "Verdana", Geneva, sans-serif;
+    color:#2b1608;
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:18px;
+  }
+  /* site caixa vintage */
+  .site{width:360px;max-width:96%;background:linear-gradient(#fff0e6,#ffeedd);border:3px solid #b05a2a;padding:14px;min-height:520px;overflow:hidden;position:relative}
+  header{text-align:center;margin-bottom:10px}
+  .logo{display:flex;gap:10px;align-items:center;justify-content:center}
+  .pizza{width:56px;height:56px;border-radius:50%;background:linear-gradient(45deg,#ffcc66,#ff9966);display:flex;align-items:center;justify-content:center;font-weight:bold;color:#7a3000}
+  h1{font-size:1.15rem;color:#7a3000;letter-spacing:0.5px}
+  .tag{font-size:0.78rem;color:#7a3000;opacity:0.95}
+  nav{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  nav a{padding:6px 8px;background:#ffdcb3;color:#7a3000;border:1px solid #d8a36b;text-decoration:none;font-size:0.85rem}
+  .hero{background:#fff7f0;padding:10px;margin-bottom:12px;font-size:0.95rem;color:#4a2a14;line-height:1.2}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .item{background:#fffdf9;border:1px solid #e1c09a;padding:8px;font-size:0.88rem}
+  .contact{margin-top:12px;font-size:0.82rem;color:#4a2a14}
+  .search-mock{margin-top:10px;display:flex;gap:6px;align-items:center}
+  .search-mock input{flex:1;padding:8px;border:1px solid #e1c09a;background:#fffefa;font-size:0.86rem}
+  .search-mock button{padding:8px 10px;border:1px solid #d8a36b;background:#ffdcb3;color:#7a3000;font-weight:bold}
+  .press-flash { animation: pressFlash 180ms linear; }
+  @keyframes pressFlash { 0%{transform:scale(1)}50%{transform:scale(0.96)}100%{transform:scale(1)} }
+  .tremble { animation: tremble 0.5s linear infinite; }
+  @keyframes tremble { 0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,2px)}100%{transform:translate(0,0)} }
+  .glitch { animation: glitchShift 0.12s steps(1) infinite; }
+  @keyframes glitchShift { 0%{transform:translate(0,0)}20%{transform:translate(-6px,0)skewX(-2deg)}40%{transform:translate(4px,0)skewX(1deg)}60%{transform:translate(-3px,0)skewX(0)}80%{transform:translate(6px,0)skewX(-1deg)}100%{transform:translate(0,0)} }
+  .fullscreen { position:fixed; left:0; top:0; width:100%; height:100%; z-index:99999; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; font-family:monospace; font-size:1.05rem; padding:20px; }
+  .blue{ background:#0b3aa6; } /* BSOD */
+  .black{ background:#000; color:#0f0; } /* black-screen */
+  .popup{ position:fixed; width:300px; height:150px; background:#0b0b10; color:#d6e9ff; border:2px solid #2b2b34; font-family:monospace; z-index:100000; padding:8px; overflow:hidden; }
+  .popup .title{font-weight:bold;color:#ffd38b;margin-bottom:6px}
+  .popup .close{position:absolute;right:6px;top:6px;cursor:pointer;color:#ff8b8b}
+  .flash{ position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(255,255,255,0.06);pointer-events:none;z-index:99998;display:none; }
+  /* site maior pós-restart */
+  .big-site { width:92vw; max-width:900px; min-height:80vh; padding:18px; border:4px solid #5a3a20; background:linear-gradient(#fffaf2,#fff0e6); }
+  .mini-google { margin-top:12px; background:#fff; padding:10px; border:1px solid #ccc; }
+  .results a{ display:block; padding:6px 0; color:#0645ad; text-decoration:underline; cursor:pointer; }
+  .terminal { background:#0b0b10; color:#bfe; padding:12px; font-family:monospace; min-height:120px; }
+  .btn { padding:8px 10px; border:1px solid #444; background:#ffdcb3; cursor:pointer; color:#7a3000; font-weight:bold; }
+  .victory { background:linear-gradient(90deg,#e9ffd8,#d6ffe3); color:#083; padding:12px; border:2px solid #6b9; font-weight:bold; }
+  .tiny-note { position:fixed; left:6px; bottom:6px; font-size:10px; color:#222; opacity:0.25; z-index:120000; }
+  @media(max-width:420px){ .big-site{ width:96vw; padding:12px } .popup{ width:86%; height:200px } }
+</style>
+</head>
+<body>
+  <!-- INITIAL SMALL SITE -->
+  <div class="site" id="site">
+    <header>
+      <div class="logo">
+        <div class="pizza" id="logo">PL</div>
+        <div>
+          <h1 id="title">Pizzaria do Luiz</h1>
+          <div class="tag" id="tagline">Melhor fatia desde 1999</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero" id="hero">
+      <strong>Bem-vindo!</strong>
+      <p id="heroText">Peça a sua pizza hoje mesmo — entrega rápida e massa artesanal.</p>
+    </div>
+
+    <div class="menu" id="menu">
+      <div class="item" id="i1">Margherita — R$ 19,90</div>
+      <div class="item" id="i2">Calabresa — R$ 21,50</div>
+      <div class="item" id="i3">Portuguesa — R$ 24,00</div>
+      <div class="item" id="i4">Quatro Queijos — R$ 26,90</div>
+    </div>
+
+    <div class="contact" id="contact">
+      <div>Telefone: (85) 9xxxx-xxxx</div>
+      <div>Endereço: Rua da Massa, 45</div>
+    </div>
+
+    <div class="search-mock" style="margin-top:10px;">
+      <input id="searchInput" placeholder="Pesquisar no cardápio..." />
+      <button id="searchBtn" class="btn">Pesquisar</button>
+    </div>
+  </div>
+
+  <div id="flash" class="flash"></div>
+
+  <!-- tiny unobtrusive safety note (deliberately subtle) -->
+  <div class="tiny-note">Jogo interativo — nenhuma ação real é executada no seu dispositivo.</div>
+
+<script>
+/* ================= CONFIG - tempos em ms ================= */
+const t_text_bug = 8000;    // letters start to bug
+const t_presses = 28000;    // starts pressing things ~30s
+const t_alert = 32000;      // show hacker alert
+const t_hacker_talk_start = 36000; // hacker talks
+const t_bsod = 58000;       // BSOD final before reload
+
+/* ================= ELEMENTS ================= */
+const site = document.getElementById('site');
+const title = document.getElementById('title');
+const tagline = document.getElementById('tagline');
+const heroText = document.getElementById('heroText');
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const items = [document.getElementById('i1'),document.getElementById('i2'),document.getElementById('i3'),document.getElementById('i4')];
+const flash = document.getElementById('flash');
+
+let timeouts = [], intervals = [], hijack=false;
+
+/* helper scheduling */
+function sched(fn, ms){ const id = setTimeout(()=>{ fn(); timeouts = timeouts.filter(x=>x!==id) }, ms); timeouts.push(id); return id; }
+function clearAll(){ timeouts.forEach(t=>clearTimeout(t)); intervals.forEach(i=>clearInterval(i)); timeouts=[]; intervals=[]; }
+
+/* tiny early text glitch */
+function tinyTextBug(){
+  const it = setInterval(()=>{
+    if (document.hidden) return;
+    const pool = [title, tagline, heroText];
+    const el = pool[Math.floor(Math.random()*pool.length)];
+    const orig = el.getAttribute('data-orig') || el.textContent;
+    let gl = orig.split('').map(ch => Math.random()<0.08 ? randomChar() : ch).join('');
+    el.textContent = gl;
+    setTimeout(()=> el.textContent = orig, 600);
+  }, 1300);
+  intervals.push(it);
+}
+
+/* start pressing / clicking things randomly */
+function startAutoPresses(){
+  if (hijack) return;
+  hijack = true;
+  site.classList.add('tremble');
+  const ipresser = setInterval(()=>{
+    if (document.hidden) return;
+    const pool = items.concat([searchBtn]);
+    const target = pool[Math.floor(Math.random()*pool.length)];
+    target.classList.add('press-flash');
+    setTimeout(()=> target.classList.remove('press-flash'), 180);
+
+    if (target === searchBtn){
+      autoTypeAndSubmitRand();
+    } else {
+      // temporarily scramble text
+      const orig = target.textContent;
+      target.textContent = orig.split('').map(ch => Math.random()<0.25? randomChar(): ch).join('');
+      setTimeout(()=> target.textContent = orig, 900);
+    }
+  }, 750);
+  intervals.push(ipresser);
+}
+
+/* random char set */
+function randomChar(){
+  const s = "_*^#@$%?<>/\\0123456789";
+  return s[Math.floor(Math.random()*s.length)];
+}
+
+/* fake typing into search and inline "submit" */
+function autoTypeAndSubmitRand(){
+  const queries = ['promo', 'historia', 'entrega atrasada', 'luiz'];
+  const q = queries[Math.floor(Math.random()*queries.length)];
+  typeInto(searchInput, q, 80, ()=> {
+    const prev = heroText.textContent;
+    heroText.textContent = 'Pesquisando: "'+q+'" ...';
+    flashIt();
+    setTimeout(()=> heroText.textContent = 'Nenhum resultado confiável', 900);
+    setTimeout(()=> heroText.textContent = prev, 1700);
+  });
+}
+
+/* typing helper */
+function typeInto(el, text, speed=90, cb){
+  el.value = '';
+  let i=0;
+  const t = setInterval(()=> {
+    if (document.hidden) return;
+    el.value += text[i++] || '';
+    if (i>=text.length){ clearInterval(t); if (cb) cb(); }
+  }, speed);
+  intervals.push(t);
+}
+
+/* small flash */
+function flashIt(){ flash.style.display='block'; setTimeout(()=> flash.style.display='none', 120); }
+
+/* ALERT: realistic hacker warning (no explicit "simulation" text) */
+function showHackerAlert(){
+  const ov = document.createElement('div');
+  ov.className = 'fullscreen';
+  ov.style.background = 'linear-gradient(90deg, rgba(200,20,20,0.92), rgba(100,0,0,0.9))';
+  ov.innerHTML = `<div style="max-width:92vw;">
+    <div style="font-size:1.2rem;font-weight:bold;margin-bottom:8px;">🚨 ALERTA: ATIVIDADE NÃO AUTORIZADA DETECTADA</div>
+    <div style="margin-bottom:12px;">Recomendamos que saia desta página. Integridade dos arquivos comprometida.</div>
+  </div>`;
+  document.body.appendChild(ov);
+  let flashes = 0;
+  const ff = setInterval(()=> {
+    ov.style.opacity = (flashes % 2 === 0) ? '1' : '0.4';
+    flashes++;
+    if (flashes>6){ clearInterval(ff); ov.remove(); }
+  }, 330);
+}
+
+/* HACKER "fala" (texto typed) */
+function hackerTalkSequence(){
+  const overlay = document.createElement('div');
+  overlay.className = 'fullscreen';
+  overlay.style.background = 'rgba(0,0,0,0.92)';
+  overlay.innerHTML = `<div style="max-width:92vw;color:#9ff"><div id="hackLine" style="font-family:monospace;font-size:1rem"></div></div>`;
+  document.body.appendChild(overlay);
+
+  const lines = [
+    'olá, usuário.',
+    'eu detectei atividade neste dispositivo.',
+    'eu tenho informações relevantes.',
+    'algo a dizer?'
+  ];
+  let li = 0;
+  function typeLine(text, cb){
+    const el = document.getElementById('hackLine');
+    el.textContent = '';
+    let i=0;
+    const tt = setInterval(()=> {
+      el.textContent += text[i++] || '';
+      if (i>text.length) { clearInterval(tt); setTimeout(cb, 700); }
+    }, 90);
+  }
+  function next(){
+    if (li >= lines.length){
+      setTimeout(()=> showFakeInputGlitch(overlay), 400);
+      return;
+    }
+    typeLine(lines[li++], next);
+  }
+  next();
+}
+
+/* Show an input that "bugs" (characters scramble and don't send) */
+function showFakeInputGlitch(overlay){
+  const wrap = document.createElement('div');
+  wrap.style.marginTop = '14px';
+  wrap.innerHTML = `<input id="fakeInput" placeholder="responda..." style="padding:8px;width:86%" /><button id="fakeSend" style="padding:8px;margin-left:6px">Enviar</button>
+    <div id="fakeHint" style="margin-top:8px;color:#f88"></div>`;
+  overlay.querySelector('div').appendChild(wrap);
+
+  const inp = document.getElementById('fakeInput');
+  const btn = document.getElementById('fakeSend');
+  const hint = document.getElementById('fakeHint');
+
+  function glitchAndReturn(){
+    const v = inp.value || '...';
+    inp.value = v.split('').map(ch => Math.random()<0.4? randomChar(): ch).join('');
+    hint.textContent = 'erro de transmissão...';
+    setTimeout(()=> {
+      overlay.remove();
+      startAutoPresses();
+      startWorseChaos();
+    }, 900);
+  }
+  btn.addEventListener('click', glitchAndReturn);
+  inp.addEventListener('keydown', (e)=> { if (e.key === 'Enter') glitchAndReturn(); });
+}
+
+/* escalate chaos (letters replace, overlays) */
+function startWorseChaos(){
+  site.classList.add('glitch');
+  const bigGlitch = setInterval(()=>{
+    if (document.hidden) return;
+    const parts = [title,tagline,heroText].concat(items);
+    parts.forEach(el=>{
+      const orig = el.getAttribute('data-orig') || el.textContent;
+      const replacement = orig.split('').map(ch => (Math.random()<0.35? randomChar():ch)).join('');
+      el.textContent = replacement;
+    });
+    setTimeout(()=> {
+      parts.forEach(el=>{
+        const orig = el.getAttribute('data-orig') || el.textContent;
+        const semi = orig.split('').map(ch => (Math.random()<0.12? '_': ch)).join('');
+        el.textContent = semi;
+      });
+    }, 700);
+  }, 1000);
+  intervals.push(bigGlitch);
+
+  const overlayer = setInterval(()=>{
+    if (document.hidden) return;
+    const overlay = document.createElement('div');
+    overlay.style.position = 'absolute';
+    overlay.style.left = (20 + Math.random()*240) + 'px';
+    overlay.style.top = (60 + Math.random()*340) + 'px';
+    overlay.style.background = '#0b0b10';
+    overlay.style.color = '#d6e9ff';
+    overlay.style.padding = '8px';
+    overlay.style.fontFamily = 'monospace';
+    overlay.style.fontSize = '0.82rem';
+    overlay.style.zIndex = 9999;
+    overlay.textContent = 'ERR: transmissão instável';
+    document.body.appendChild(overlay);
+    setTimeout(()=> overlay.remove(), 1600 + Math.random()*1600);
+  }, 700);
+  intervals.push(overlayer);
+}
+
+/* BSOD-like final screen offering restart (real reload) */
+function triggerBlueScreen(){
+  clearAll();
+  const blue = document.createElement('div');
+  blue.className = 'fullscreen blue';
+  blue.innerHTML = `<div>
+    <div style="font-size:1.3rem;font-weight:bold;margin-bottom:10px;">ERRO CRÍTICO</div>
+    <div>Integridade do site comprometida.<br>Reinicie para tentar reparar.</div>
+    <div style="margin-top:18px;">
+      <button id="restartBtn" style="padding:10px 16px;border:none;background:#ffdcb3;color:#7a3000;font-weight:bold;cursor:pointer">Reiniciar site</button>
+    </div>
+    <div style="margin-top:12px;font-size:0.85rem;opacity:0.9">Código: 0xFAKE_HACK</div>
+  </div>`;
+  document.body.appendChild(blue);
+  document.getElementById('restartBtn').addEventListener('click', ()=>{
+    try { sessionStorage.setItem('mini_hack_restarted','1'); } catch(e){}
+    location.reload();
+  });
+}
+
+/* AFTER REAL RELOAD: black screen then big hacked site with mini-google */
+function afterRealReload(){
+  try {
+    if (sessionStorage.getItem('mini_hack_restarted') === '1'){
+      sessionStorage.removeItem('mini_hack_restarted');
+      const black = document.createElement('div');
+      black.className = 'fullscreen black';
+      black.innerHTML = `<div style="font-size:1rem;">... reiniciando sistema do site ...</div>`;
+      document.body.appendChild(black);
+      setTimeout(()=> {
+        black.remove();
+        buildBigSite();
+      }, 1300);
+      return true;
+    }
+  } catch(e){}
+  return false;
+}
+
+/* BUILD BIG SITE (post-restart) */
+function buildBigSite(){
+  document.querySelectorAll('.site').forEach(n=>n.remove());
+  const big = document.createElement('div');
+  big.className = 'big-site';
+  big.innerHTML = `
+    <header style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="pizza" style="width:48px;height:48px">PL</div>
+        <div>
+          <div style="font-weight:bold;font-size:1.1rem">Pizzaria do Luiz — Sistema (Versão HACKED)</div>
+          <div style="font-size:0.85rem;color:#5a3a20">Interface retro — modo investigativo</div>
+        </div>
+      </div>
+      <div>
+        <button id="devModeBtn" class="btn">Entrar no modo desenvolvedor</button>
+      </div>
+    </header>
+
+    <div class="mini-google">
+      <div style="font-weight:bold;margin-bottom:6px">Pesquisar no site</div>
+      <div style="display:flex;gap:6px">
+        <input id="miniSearch" placeholder="Pesquisar..." style="flex:1;padding:8px" />
+        <button id="miniSearchBtn" class="btn">Buscar</button>
+      </div>
+      <div class="results" id="searchResults" style="margin-top:10px"></div>
+    </div>
+
+    <div id="mainArea" style="margin-top:12px">
+      <div style="font-size:0.95rem;color:#3a2a1a">Use a busca pra encontrar o <strong>FireWall Client</strong>. Segundo logs, este cliente não foi comprometido.</div>
+    </div>
+  `;
+  document.body.appendChild(big);
+
+  document.getElementById('miniSearchBtn').addEventListener('click', performMiniSearch);
+  document.getElementById('miniSearch').addEventListener('keydown', (e)=> { if (e.key === 'Enter') performMiniSearch(); });
+  document.getElementById('devModeBtn').addEventListener('click', ()=> openDevMode(null, true));
+  setTimeout(()=> showSearchResults('firewall'), 700);
+}
+
+/* perform search */
+function performMiniSearch(){
+  const q = (document.getElementById('miniSearch').value || '').toLowerCase();
+  if (q.includes('firewall') || q.includes('fire') || q.includes('client')) {
+    showSearchResults(q);
+  } else {
+    const r = document.getElementById('searchResults');
+    r.innerHTML = `<div style="color:#666">Resultados fracos. Tente: <em>FireWall Client</em></div>`;
+  }
+}
+
+/* show results including FireWall Client link */
+function showSearchResults(q){
+  const r = document.getElementById('searchResults');
+  r.innerHTML = '';
+  const link = document.createElement('a');
+  link.textContent = 'FireWall Client — cliente offline (não comprometido)';
+  link.addEventListener('click', ()=> openFirewallClient());
+  r.appendChild(link);
+
+  const other = document.createElement('div');
+  other.innerHTML = `<div style="margin-top:8px;color:#555;font-size:0.9rem">Outros:<br> - Logs antigos<br> - Fotos do cardápio (corrompidas)</div>`;
+  r.appendChild(other);
+}
+
+/* OPEN FIREWALL CLIENT (contains puzzle) */
+function openFirewallClient(){
+  const area = document.getElementById('mainArea');
+  area.innerHTML = `
+    <div style="margin-top:12px">
+      <div style="font-weight:bold">FireWall Client</div>
+      <div style="margin-top:8px;color:#222">Status: <strong style="color:#d65">Em recuperação</strong></div>
+      <div style="margin-top:8px;font-family:monospace;background:#f4f4f4;padding:10px;border:1px solid #ddd">
+        -- LOG RECUPERADO --<br>
+        HACKER_IP = "203.0.113.77"  -- (IP de teste; parte do enigma)<br>
+        -- Para autorizar bloqueio execute o comando de ban abaixo no console do cliente --<br>
+        -- Exemplo (pseudo-Lua): ban_ip("203.0.113.77")
+      </div>
+
+      <div style="margin-top:10px">
+        <div style="font-weight:bold;margin-bottom:6px">Console (escreva o comando exato)</div>
+        <div class="terminal" id="terminal">
+          <div id="termOutput">> </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <input id="codeInput" placeholder='ex: ban_ip("203.0.113.77")' style="flex:1;padding:8px" />
+          <button id="runCodeBtn" class="btn">Executar</button>
+        </div>
+        <div id="consoleMsg" style="margin-top:8px;color:#a33;font-weight:bold"></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('runCodeBtn').addEventListener('click', ()=> runUserCode());
+  document.getElementById('codeInput').addEventListener('keydown', (e)=> { if (e.key==='Enter') runUserCode(); });
+}
+
+/* OPEN DEV MODE */
+function openDevMode(prefill=null, fromButton=false){
+  const modal = document.createElement('div');
+  modal.style.position='fixed';
+  modal.style.left='6%';
+  modal.style.top='8%';
+  modal.style.width='88%';
+  modal.style.maxWidth='820px';
+  modal.style.height='76%';
+  modal.style.background='#071117';
+  modal.style.color='#bfe';
+  modal.style.zIndex=100001;
+  modal.style.padding='12px';
+  modal.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:bold">Modo Desenvolvedor — Firewall</div>
+      <div style="cursor:pointer;color:#f88" id="closeDev">Fechar</div>
+    </div>
+    <div style="margin-top:8px;font-family:monospace">
+      <div>Você entrou no cliente dev. O firewall do invasor aceita um script em <em>pseudo-Lua</em>.</div>
+      <pre style="margin-top:8px;background:#00100a;padding:8px;border:1px solid #023">-- firewall snippet -- 
+if firewall_active == true then
+  -- bloqueie o invasor aqui
+end
+      </pre>
+      <div style="margin-top:8px">Dica: o IP do invasor está no FireWall Client (procure antes de executar).</div>
+
+      <div style="margin-top:12px">
+        <input id="devInput" placeholder='escreva o comando exato, ex: ban_ip("203.0.113.77")' style="width:100%;padding:8px" />
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button id="devRun" class="btn">Executar</button>
+          <button id="devAutoHint" class="btn">Mostrar dica</button>
+        </div>
+        <div id="devMsg" style="margin-top:8px;color:#ffbebe;font-weight:bold"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.querySelector('#closeDev').addEventListener('click', ()=> modal.remove());
+  modal.querySelector('#devRun').addEventListener('click', ()=> {
+    const code = (document.getElementById('devInput').value || '').trim();
+    validateBanCode(code, modal);
+  });
+  modal.querySelector('#devAutoHint').addEventListener('click', ()=> {
+    alert('Dica: procure FireWall Client — o IP de teste é 203.0.113.77 (documentação/teste).');
+  });
+  if (prefill) document.getElementById('devInput').value = prefill;
+}
+
+/* VALIDATE USER CODE (safe, purely string check) */
+function runUserCode(){
+  const code = (document.getElementById('codeInput').value || '').trim();
+  validateBanCode(code);
+}
+
+function validateBanCode(code, modal=null){
+  const term = document.getElementById('termOutput');
+  const outMsg = document.getElementById('consoleMsg');
+  outMsg.textContent = '';
+  const expected = `ban_ip("203.0.113.77")`;
+  if (code === expected){
+    if (term) term.textContent += '\n> ' + code + '\n> OK: IP banido (simulação)\n';
+    if (outMsg) outMsg.style.color = '#080';
+    if (outMsg) outMsg.textContent = 'Sucesso: IP banido. Missão cumprida ✅';
+    setTimeout(()=> showVictorySequence(), 700);
+    if (modal) modal.remove();
+  } else {
+    if (term) term.textContent += '\n> ' + code + '\n> ERRO: comando inválido\n';
+    if (outMsg) outMsg.style.color = '#a33';
+    if (outMsg) outMsg.textContent = 'Comando inválido. Verifique o formato exato.';
+    const inp = modal ? modal.querySelector('#devInput') : document.getElementById('codeInput');
+    if (inp){
+      const orig = inp.value;
+      inp.value = orig.split('').map(ch => Math.random()<0.25? randomChar(): ch).join('');
+      setTimeout(()=> inp.value = orig, 900);
+    }
+  }
+}
+
+/* victory */
+function showVictorySequence(){
+  const badge = document.createElement('div');
+  badge.className = 'victory';
+  badge.style.position='fixed';
+  badge.style.right='12px';
+  badge.style.top='12px';
+  badge.style.zIndex=110000;
+  badge.textContent = 'Missão cumprida: invasor banido ✅';
+  document.body.appendChild(badge);
+  setTimeout(()=> badge.remove(), 6000);
+
+  let count = 0;
+  const sp = setInterval(()=> {
+    spawnVictoryPopup();
+    count++;
+    if (count>6) clearInterval(sp);
+  }, 500);
+}
+
+function spawnVictoryPopup(){
+  const p = document.createElement('div');
+  p.className = 'popup';
+  const w = Math.min(300, window.innerWidth - 40);
+  const h = 150;
+  p.style.left = (10 + Math.random()*(window.innerWidth - w - 20)) + 'px';
+  p.style.top = (50 + Math.random()*(window.innerHeight - h - 80)) + 'px';
+  p.innerHTML = `<div class="title">sistema: sucesso</div><div class="body">IP bloqueado com êxito.</div><div class="close">×</div>`;
+  document.body.appendChild(p);
+  p.querySelector('.close').addEventListener('click', ()=> p.remove());
+  p.animate([{transform:'scale(.8) translateY(-6px)',opacity:0},{transform:'scale(1) translateY(0)',opacity:1}],{duration:220,fill:'forwards',easing:'ease-out'});
+}
+
+/* spawn popup (used after restart earlier in flow) */
+function spawnPopup(){
+  const p = document.createElement('div');
+  p.className = 'popup';
+  const w = Math.min(300, window.innerWidth - 40);
+  const h = 150;
+  p.style.left = (10 + Math.random()*(window.innerWidth - w - 20)) + 'px';
+  p.style.top = (50 + Math.random()*(window.innerHeight - h - 80)) + 'px';
+  const title = 'janela_'+Math.floor(Math.random()*9999)+'.sys';
+  p.innerHTML = `<div class="title">${title}</div><div class="body">init...<br><pre style="color:#cfe8ff;font-size:0.86rem">${randomPopupText()}</pre></div><div class="close">×</div>`;
+  document.body.appendChild(p);
+  p.querySelector('.close').addEventListener('click', ()=> p.remove());
+  p.animate([{transform:'scale(.8) translateY(-6px)',opacity:0},{transform:'scale(1) translateY(0)',opacity:1}],{duration:220,fill:'forwards',easing:'ease-out'});
+}
+
+function randomPopupText(){
+  const arr = [
+    'RECUPERANDO... fragmentos',
+    'LOG: conexões suspeitas',
+    'ALERTA: processo isolado',
+    'CHECANDO INTEGRIDADE...'
+  ];
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+/* ================= START SEQUENCE ONLOAD ================= */
+window.addEventListener('load', ()=>{
+  [title,tagline,heroText].forEach(el=> el.setAttribute('data-orig', el.textContent));
+  const after = afterRealReload();
+  if (!after){
+    sched(tinyTextBug, t_text_bug);
+    sched(startAutoPresses, t_presses);
+    sched(showHackerAlert, t_alert);
+    sched(()=> hackerTalkSequence(), t_hacker_talk_start);
+    sched(triggerBlueScreen, t_bsod);
+  }
+});
+
+/* small console hint */
+console.log('Mini-jogo: encontre o FireWall Client e digite ban_ip(\"203.0.113.77\") para completar (simulação).');
+
+</script>
+</body>
+</html>
